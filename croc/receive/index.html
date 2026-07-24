@@ -74,18 +74,35 @@
       setTimeout(function(){document.getElementById("copy").textContent="Copy code";}, 1400);
     });
 
-    // Try to hand off to the installed app (Croc Desktop, or croc-app if the
-    // Android App Link didn't intercept). Harmless if nothing handles it.
+    var sub = document.getElementById("sub");
+    var opened = false;
+    function markOpened() {
+      if (opened) return;
+      opened = true;
+      sub.textContent = "Croc is opening — you can close this tab.";
+      // Browsers only let a script close a tab it opened, so this is best-effort
+      // and usually a no-op for a link the user tapped. Harmless either way.
+      setTimeout(function () { try { window.close(); } catch (e) {} }, 300);
+    }
+    // When the app comes to the foreground, this page is hidden / loses focus.
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) markOpened();
+    });
+    window.addEventListener("pagehide", markOpened);
+    window.addEventListener("blur", markOpened);
+    open.addEventListener("click", function () { setTimeout(markOpened, 100); });
+
+    // Hand off to the installed app (Croc Desktop, or croc-app if the Android
+    // App Link didn't intercept). Harmless if nothing handles it.
     if (code) {
       setTimeout(function () {
         try { window.location.href = deep; } catch (e) {}
         setTimeout(function () {
-          document.getElementById("sub").textContent =
-            "If nothing opened, tap “Open in Croc” — or install it below.";
-        }, 1500);
-      }, 500);
+          if (!opened) sub.textContent = "If nothing opened, tap “Open in Croc” — or install it below.";
+        }, 1600);
+      }, 400);
     } else {
-      document.getElementById("sub").textContent = "No code in this link.";
+      sub.textContent = "No code in this link.";
     }
   })();
 </script>
