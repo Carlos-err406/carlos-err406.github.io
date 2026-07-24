@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dking.crocapp",
+      "sha256_cert_fingerprints": [
+        "49:35:A6:BE:DE:87:98:34:88:E7:EC:5E:72:CB:BB:FE:57:4B:0E:D1:46:81:A4:93:07:E7:DB:17:C3:CD:0B:26"
+      ]
+    }
+  }
+]
