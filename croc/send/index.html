@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send with Croc</title>
+<style>
+  :root{
+    --bg:#f5f8f4; --panel:#fff; --ink:#14201a; --muted:#5d6f63; --line:#dde6dd;
+    --accent:#2f9e44; --accent-ink:#1c6b30; --accent-surface:#e7f3e9;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e140f;--panel:#161f18;--ink:#e9efe9;--muted:#9fb0a3;--line:#263528;
+      --accent:#52c46b;--accent-ink:#8fe0a1;--accent-surface:#16301d;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.55}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    max-width:440px;width:100%;padding:30px 26px;text-align:center;
+    box-shadow:0 20px 50px -30px rgba(20,60,30,.4)}
+  .mark{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:flex;
+    align-items:center;justify-content:center;font-size:30px;
+    background:linear-gradient(150deg,#53c04e,#0b5a28)}
+  h1{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px}
+  .code{font-family:var(--mono);font-size:clamp(17px,5vw,22px);font-weight:600;
+    background:var(--accent-surface);color:var(--accent-ink);border:1px solid var(--line);
+    border-radius:12px;padding:14px 12px;word-break:break-all;user-select:all}
+  .btn{display:block;width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;
+    font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;color:var(--accent-ink);border:1px solid var(--line)}
+  .btn.copy{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:10px;font-size:13px;padding:9px}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:18px}
+  .grid{display:flex;gap:10px;margin-top:18px}
+  .grid .btn{margin-top:0}
+  a{color:var(--accent-ink)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">🐊</div>
+    <h1>Incoming Croc transfer</h1>
+    <p class="sub" id="sub">Opening the Croc app…</p>
+
+    <div class="label">Send using this code</div>
+    <div class="code" id="code">—</div>
+    <button class="btn copy" id="copy" type="button">Copy code</button>
+
+    <a class="btn primary" id="open" href="#">Open in Croc</a>
+    <div class="grid">
+      <a class="btn ghost" href="https://github.com/Carlos-err406/croc-desktop/releases/latest">Get Desktop</a>
+      <a class="btn ghost" href="https://github.com/Carlos-err406/croc-app/releases/latest">Get Android</a>
+    </div>
+    <p class="hint">Don't have Croc yet? Install it, then use the code above to send your files.</p>
+  </main>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var code = (params.get("code") || "").trim();
+    var deep = "croc://send?code=" + encodeURIComponent(code);
+    var local = params.get("local"); if (local) deep += "&local=" + encodeURIComponent(local);
+    var relay = params.get("relay"); if (relay) deep += "&relay=" + encodeURIComponent(relay);
+    // Sender's croc version — the app compares it to its own and warns on a mismatch.
+    var cv = params.get("v"); if (cv) deep += "&v=" + encodeURIComponent(cv);
+    document.getElementById("code").textContent = code || "—";
+    var open = document.getElementById("open");
+    open.setAttribute("href", deep);
+
+    document.getElementById("copy").addEventListener("click", function () {
+      if (!code) return;
+      navigator.clipboard && navigator.clipboard.writeText(code);
+      this.textContent = "Copied";
+      setTimeout(function(){document.getElementById("copy").textContent="Copy code";}, 1400);
+    });
+
+    var sub = document.getElementById("sub");
+    var opened = false;
+    function markOpened() {
+      if (opened) return;
+      opened = true;
+      sub.textContent = "Croc is opening — you can close this tab.";
+      // Browsers only let a script close a tab it opened, so this is best-effort
+      // and usually a no-op for a link the user tapped. Harmless either way.
+      setTimeout(function () { try { window.close(); } catch (e) {} }, 300);
+    }
+    // When the app comes to the foreground, this page is hidden / loses focus.
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) markOpened();
+    });
+    window.addEventListener("pagehide", markOpened);
+    window.addEventListener("blur", markOpened);
+    open.addEventListener("click", function () { setTimeout(markOpened, 100); });
+
+    // Hand off to the installed app (Croc Desktop, or croc-app if the Android
+    // App Link didn't intercept). Harmless if nothing handles it.
+    if (code) {
+      setTimeout(function () {
+        try { window.location.href = deep; } catch (e) {}
+        setTimeout(function () {
+          if (!opened) sub.textContent = "If nothing opened, tap “Open in Croc” — or install it below.";
+        }, 1600);
+      }, 400);
+    } else {
+      sub.textContent = "No code in this link.";
+    }
+  })();
+</script>
+</body>
+</html>
