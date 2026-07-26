@@ -66,6 +66,8 @@
     var deep = "croc://receive?code=" + encodeURIComponent(code);
     var local = params.get("local"); if (local) deep += "&local=" + encodeURIComponent(local);
     var relay = params.get("relay"); if (relay) deep += "&relay=" + encodeURIComponent(relay);
+    // Sender's croc version — the app compares it to its own and warns on a mismatch.
+    var cv = params.get("v"); if (cv) deep += "&v=" + encodeURIComponent(cv);
     document.getElementById("code").textContent = code || "—";
     var open = document.getElementById("open");
     open.setAttribute("href", deep);
