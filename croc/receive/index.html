@@ -61,8 +61,11 @@
   </main>
 <script>
   (function () {
-    var code = (new URLSearchParams(location.search).get("code") || "").trim();
+    var params = new URLSearchParams(location.search);
+    var code = (params.get("code") || "").trim();
     var deep = "croc://receive?code=" + encodeURIComponent(code);
+    var local = params.get("local"); if (local) deep += "&local=" + encodeURIComponent(local);
+    var relay = params.get("relay"); if (relay) deep += "&relay=" + encodeURIComponent(relay);
     document.getElementById("code").textContent = code || "—";
     var open = document.getElementById("open");
     open.setAttribute("href", deep);
