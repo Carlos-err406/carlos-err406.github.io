@@ -100,8 +100,9 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height
 .project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 54px); border-bottom: 1px solid var(--rule); margin-bottom: 32px; padding-bottom: 32px; }
 .work { --preview-width: min(40vw, 500px); }
 .project-preview { display: block; width: var(--preview-width); aspect-ratio: 8 / 5; height: auto; padding: 5px; object-fit: contain; background: #d9e1da; }
-.player-title { display: flex; align-items: center; gap: 12px; }
-.player-title img { display: block; }
+.project-title { display: flex; align-items: center; gap: 12px; }
+span.project-title { display: inline-flex; vertical-align: baseline; }
+.project-title img { display: block; }
 .player-features { padding-inline-start: 1.2em; margin-block: 14px; color: var(--muted); }
 .player-features li + li { margin-top: 6px; }
 .player-features strong { color: var(--ink); }
