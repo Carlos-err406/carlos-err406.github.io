@@ -44,10 +44,15 @@
         <header class="section-head"><h2 id="work-title">Selected work</h2><a class="link" href="https://github.com/Carlos-err406?tab=repositories">More on GitHub <span aria-hidden="true">↗</span></a></header>
         <div class="project-pair">
           <article id="player">
-            <a class="project-art player-art" href="https://github.com/406labs/player" aria-label="Explore Player on GitHub"><img src="./assets/player.webp" width="512" height="512" alt="Player’s macOS app icon" loading="lazy"></a>
             <p class="label">macOS / SwiftUI / mpv</p>
-            <h3>Player</h3>
-            <p>A native Mac app for watching local video. Pick up an episode where you left off, fine-tune subtitle timing, and see your watch progress right in Finder.</p>
+            <h3 class="player-title">Player <a href="https://github.com/406labs/player" aria-label="Explore Player on GitHub"><img src="./assets/player.webp" width="48" height="48" alt="" loading="lazy"></a></h3>
+            <p>A native Mac video player for watching a series from a folder of local files.</p>
+            <ul class="player-features">
+              <li><strong>TVmaze</strong> matches your files to episode titles, artwork, and airing order.</li>
+              <li><strong>Finder</strong> tags the last episode you watched and shows playback progress in file comments.</li>
+              <li><strong>Subtitle sync</strong> pairs a transcript panel with an audio waveform so you can line up dialogue and correct drift.</li>
+              <li><strong>Intro and outro detection</strong> recognizes recurring openings and endings locally and offers to skip them.</li>
+            </ul>
             <div class="actions"><a class="link" href="https://github.com/406labs/player#run">Build for macOS ↗</a><a class="link" href="https://github.com/406labs/player" aria-label="Player source">Source ↗</a></div>
           </article>
           <article id="switchboard">
@@ -59,13 +64,13 @@
           </article>
         </div>
         <article class="feature" id="croc">
-          <a class="screen" href="https://github.com/Carlos-err406/croc-gui" aria-label="Explore Croc Desktop and Croc Mobile on GitHub"><img src="./assets/croc.webp" width="1080" height="695" alt="Croc Desktop’s Send screen shows a one-time code and a QR code for the receiving device" loading="lazy"></a>
           <div class="feature-copy">
             <p class="label">macOS / Windows / Linux / Android</p>
             <h3>Croc Desktop &amp; Croc Mobile</h3>
             <p>Drop a folder onto Croc Desktop, or share a photo from another Android app with Croc Mobile. The recipient enters a one-time code or scans a QR code to start an encrypted transfer. Both apps also work with the original croc command-line tool.</p>
             <div class="actions"><a class="link" href="https://github.com/Carlos-err406/croc-gui/releases/latest">Download the apps ↗</a><a class="link" href="https://github.com/Carlos-err406/croc-gui" aria-label="Croc Desktop and Croc Mobile source">Source ↗</a></div>
           </div>
+          <a class="screen croc-preview" href="https://github.com/Carlos-err406/croc-gui" aria-label="Explore Croc Desktop and Croc Mobile on GitHub"><img src="./assets/croc.webp" width="1080" height="695" alt="Croc Desktop’s Send screen shows a one-time code and a QR code for the receiving device" loading="lazy"></a>
         </article>
         <article class="feature" id="chess-lib">
           <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo"><img src="./assets/chess-lib.webp" width="1250" height="711" alt="A game in progress on the chess-lib board, with move history alongside it" loading="lazy"></a>
