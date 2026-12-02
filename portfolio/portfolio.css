@@ -100,6 +100,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.05em; line-heigh
 .feature p:not(.label), .entry > p, .closing p { color: var(--muted); }
 .actions { gap: 24px; margin-top: 16px; }
 .intro-actions { flex-wrap: wrap; row-gap: 12px; margin-top: 28px; }
+.cv-downloads { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .88rem; }
 .entry { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.25fr auto; gap: 28px; align-items: center; padding: 22px 0; }
 .entry:last-child { border-bottom: 1px solid var(--rule); }
 .entry .label, .feature .label { color: var(--muted); }
