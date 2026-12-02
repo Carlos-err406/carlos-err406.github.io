@@ -41,7 +41,23 @@
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <header class="section-head"><h2 id="work-title">Selected work</h2><a class="link" href="https://github.com/Carlos-err406?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></header>
+        <header class="section-head"><h2 id="work-title">Selected work</h2><a class="link" href="https://github.com/Carlos-err406?tab=repositories">More on GitHub <span aria-hidden="true">↗</span></a></header>
+        <div class="project-pair">
+          <article id="player">
+            <a class="project-art player-art" href="https://github.com/406labs/player" aria-label="Explore Player on GitHub"><img src="./assets/player.webp" width="512" height="512" alt="Player’s macOS app icon" loading="lazy"></a>
+            <p class="label">macOS / SwiftUI / mpv</p>
+            <h3>Player</h3>
+            <p>A native Mac app for watching local video. Pick up an episode where you left off, fine-tune subtitle timing, and see your watch progress right in Finder.</p>
+            <div class="actions"><a class="link" href="https://github.com/406labs/player#run">Build for macOS ↗</a><a class="link" href="https://github.com/406labs/player" aria-label="Player source">Source ↗</a></div>
+          </article>
+          <article id="switchboard">
+            <a class="project-art switchboard-art" href="https://switchboard-landing-ten.vercel.app/" aria-label="Try the Switchboard demo"><img src="./assets/switchboard.webp" width="1002" height="856" alt="Switchboard’s demo shows three production flags and a live log of flag changes" loading="lazy"></a>
+            <p class="label">TypeScript / React / Convex</p>
+            <h3>Switchboard</h3>
+            <p>A self-hosted feature flag service. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
+            <div class="actions"><a class="link" href="https://switchboard-landing-ten.vercel.app/">Try the flag demo ↗</a><a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a></div>
+          </article>
+        </div>
         <article class="feature" id="chess-lib">
           <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo"><img src="./assets/chess-lib.webp" width="1250" height="711" alt="A game in progress on the chess-lib board, with move history alongside it" loading="lazy"></a>
           <div class="feature-copy">
@@ -50,11 +66,6 @@
             <p>I wanted the rules of chess to work with any board. The engine handles legal moves, castling, and reversible history. The playable demo pairs it with React hooks and a canvas renderer.</p>
             <div class="actions"><a class="link" href="https://chess-lib-demo.vercel.app/">Play the demo ↗</a><a class="link" href="https://github.com/Carlos-err406/chess-lib">Source ↗</a></div>
           </div>
-        </article>
-        <article class="entry">
-          <div><p class="label">Developer tools</p><h3>Switchboard</h3></div>
-          <p>Self-hosted feature flags. Flip a flag in the dashboard and subscribed apps pick up the change over a WebSocket.</p>
-          <a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a>
         </article>
         <article class="entry">
           <div><p class="label">macOS / Shell</p><h3>adderall</h3></div>
