@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore open source projects, play a knight’s tour, and get in touch.">
+  <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="./knight.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="signature" href="#main" aria-label="Carlos Vilaseca, introduction"><span class="mark" aria-hidden="true">cv.</span> Carlos Vilaseca</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="label role">Full stack software engineer</p>
+        <h1 id="name">Carlos Daniel<br><em>Vilaseca Illnait</em></h1>
+        <p class="lede">I build tools for developers. Some help teams ship software. Others keep a Mac awake or decide whether a chess move is legal.</p>
+        <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="study">
+        <div class="plate">
+          <div class="plate-head"><span class="label">Knight’s tour</span><span id="count" class="label" hidden></span></div>
+          <div class="diagram">
+            <div class="ranks axis" aria-hidden="true"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div id="board" role="group" aria-label="Five by five knight’s tour board"><span class="fallback" aria-hidden="true">♞︎</span></div>
+            <div class="files axis" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span></div>
+          </div>
+          <div class="plate-foot"><span id="hint" role="status">Visit each square once.</span><button id="reset" type="button" hidden>Reset</button></div>
+        </div>
+        <figcaption>A pocket puzzle inspired by <a href="#chess-lib">chess-lib</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head"><h2 id="work-title">Selected work</h2><a class="link" href="https://github.com/Carlos-err406?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></header>
+        <article class="feature" id="chess-lib">
+          <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo"><img src="./assets/chess-lib.webp" width="1250" height="711" alt="A game in progress on the chess-lib board, with move history alongside it" loading="lazy"></a>
+          <div class="feature-copy">
+            <p class="label">TypeScript / React / Canvas</p>
+            <h3>chess-lib</h3>
+            <p>I wanted the rules of chess to work with any board. The engine handles legal moves, castling, and reversible history. The playable demo pairs it with React hooks and a canvas renderer.</p>
+            <div class="actions"><a class="link" href="https://chess-lib-demo.vercel.app/">Play the demo ↗</a><a class="link" href="https://github.com/Carlos-err406/chess-lib">Source ↗</a></div>
+          </div>
+        </article>
+        <article class="entry">
+          <div><p class="label">Developer tools</p><h3>Switchboard</h3></div>
+          <p>Self-hosted feature flags. Flip a flag in the dashboard and subscribed apps pick up the change over a WebSocket.</p>
+          <a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a>
+        </article>
+        <article class="entry">
+          <div><p class="label">macOS / Shell</p><h3>adderall</h3></div>
+          <p>A command-line utility I use to keep builds and downloads running with my MacBook closed. A timer restores normal sleep when the job is done.</p>
+          <a class="link" href="https://github.com/Carlos-err406/adderall" aria-label="adderall source">Source ↗</a>
+        </article>
+        <article class="entry">
+          <div><p class="label">Node.js / Browser</p><h3>Vanilla Captcha</h3></div>
+          <p>A library for generating image challenges. The same package can produce a PNG on the server or draw the challenge in a browser.</p>
+          <a class="link" href="https://vanilla-captcha-demo.vercel.app/" aria-label="Try the Vanilla Captcha demo">Try it ↗</a>
+        </article>
+      </div>
+    </section>
+    <div class="closing wrap">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p>I work across the stack, usually with TypeScript and React on the frontend and Node.js or Python on the backend. Outside work I build open source tools and spend time learning 3D modeling in Blender.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>For engineering roles, freelance work, or a question about one of my projects, reach me on LinkedIn.</p>
+        <a class="link" href="https://www.linkedin.com/in/carlos-daniel-vilaseca-illnait">Connect on LinkedIn ↗</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Carlos Daniel Vilaseca Illnait</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
