@@ -83,6 +83,17 @@ h1 em { font-weight: 370; color: var(--blue); }
 .job-work p + h4, .job-work details { margin-top: 18px; }
 .job-work summary { color: var(--blue); cursor: pointer; width: fit-content; font-weight: 550; }
 .job-work details[open] summary { margin-bottom: 15px; }
+.current-project { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.job h3 a, .job h4 a { text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--blue); }
+.job h3 a:hover, .job h4 a:hover { color: var(--blue); }
+.job-shot { display: block; width: min(100%, 500px); }
+.job-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.employer { display: block; }
+.employer > header { margin-bottom: 22px; }
+.professional-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(24px, 5vw, 72px); max-width: none; }
+.professional-projects > div { display: flex; flex-direction: column; align-items: start; }
+.professional-projects .job-shot { padding-top: 14px; margin-top: auto; }
+.professional-projects > details { grid-column: 1 / -1; margin-top: 0; }
 h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height: 1.2; }
 .section-head { gap: 15px; margin-bottom: 30px; }
 .link { font-size: .88rem; font-weight: 550; color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -128,6 +139,7 @@ footer { border-top: 1px solid var(--rule); padding: 19px 0; color: var(--muted)
   .study { justify-self: start; }
   .square, .fallback { font-size: 36px; }
   .feature, .closing, .project-pair, .job { grid-template-columns: 1fr; gap: 22px; }
+  .professional-projects { grid-template-columns: 1fr; }
   .feature .screen { justify-self: start; }
   .entry { grid-template-columns: 1fr auto; gap: 8px 18px; }
   .entry > p { grid-row: 2; grid-column: 1 / -1; }
