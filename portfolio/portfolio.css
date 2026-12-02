@@ -85,7 +85,8 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height
 .player-features { padding-inline-start: 1.2em; margin-block: 14px; color: var(--muted); }
 .player-features li + li { margin-top: 6px; }
 .player-features strong { color: var(--ink); }
-.player-shots { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.player-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, var(--preview-width)); gap: 12px; margin-top: 18px; }
+.player-shots img { width: 100%; }
 .player-shots a { color: var(--blue); font-size: .78rem; text-underline-offset: 3px; }
 .player-shots img, .captcha-demo img { margin-bottom: 4px; }
 .project-pair .screen { margin-top: 18px; }
