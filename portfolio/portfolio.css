@@ -93,10 +93,7 @@ h1 em { font-weight: 370; color: var(--blue); }
 .professional-projects > div { display: flex; flex-direction: column; align-items: start; }
 .professional-projects .job-shot { padding-top: 14px; margin-top: auto; }
 .professional-projects > details { grid-column: 1 / -1; margin-top: 0; }
-@media (min-width: 761px) {
-  #razia { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; column-gap: inherit; align-items: center; }
-  #razia .job-shot { margin: 0; padding: 0; }
-}
+#smart-support { grid-column-start: 1; }
 h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height: 1.2; }
 .section-head { gap: 15px; margin-bottom: 30px; }
 .link { font-size: .88rem; font-weight: 550; color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 4px; }
