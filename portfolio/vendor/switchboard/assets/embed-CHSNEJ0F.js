@@ -1,0 +1,1 @@
+import{c as e,t,u as n}from"./demo-card-Br8PyeU8.js";var r=n(),i=e();(0,r.createRoot)(document.getElementById(`root`)).render((0,i.jsx)(`div`,{className:`w-full max-w-lg`,children:(0,i.jsx)(t,{})}));

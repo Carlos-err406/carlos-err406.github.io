@@ -115,12 +115,13 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
 .demo-stage { width: min(100%, var(--preview-width)); aspect-ratio: 8 / 5; container-type: inline-size; padding: 5px; background: #d9e1da; overflow: hidden; }
 .demo-stage iframe { display: block; border: 0; }
 .visualizer-frame { width: 100%; height: 100%; }
-/* Fit the demo's side-by-side board and move history inside the showcase. */
-.chess-frame {
-  --board-scale: tan(atan2(100cqw, 1600px));
-  width: 1600px;
-  height: calc(100% / var(--board-scale));
-  transform: scale(var(--board-scale));
+.chess-frame { --frame-width: 1600px; }
+.switchboard-frame { --frame-width: 760px; }
+.chess-frame, .switchboard-frame {
+  --frame-scale: tan(atan2(100cqw, var(--frame-width)));
+  width: var(--frame-width);
+  height: calc(100% / var(--frame-scale));
+  transform: scale(var(--frame-scale));
   transform-origin: top left;
 }
 /* The standalone app draws its instructions in a fixed-size canvas font. */
