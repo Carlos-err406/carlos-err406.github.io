@@ -37,7 +37,7 @@
         <header class="slip-bar"><span>ERPNext / Payroll</span><span>Demo</span></header>
         <div class="slip-body">
           <h2 id="slips-title">Sample salary slips</h2>
-          <p id="slip-hint">Drag a sample PDF to the computer to download a copy, or tap the file and then the computer.</p>
+          <p id="slip-hint">Drag a sample PDF to the computer, then rename the copy. You can also tap the file and then the computer.</p>
           <div class="slip-cloud">
             <div class="storage-heading">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 18.6 8a5.5 5.5 0 0 1-.1 11z"/></svg>
@@ -45,14 +45,14 @@
             </div>
             <ul id="slip-list" aria-label="Sample PDFs in the payroll cloud"></ul>
           </div>
-          <button id="slip-folder" type="button" aria-label="Copy selected PDF to Salary Slips on this computer" disabled>
-            <span class="storage-heading">
+          <div class="slip-computer">
+            <button id="slip-folder" class="storage-heading" type="button" aria-label="Copy selected PDF to Salary Slips on this computer" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
               This computer <span class="storage-path">/ Salary Slips</span>
-            </span>
-            <span class="local-pdfs" aria-hidden="true"></span>
+            </button>
+            <ul class="local-pdfs" aria-label="Local PDF copies"></ul>
             <span class="empty-folder">Drop a copy here</span>
-          </button>
+          </div>
           <noscript>My zsh command <code>salaryslips</code> downloads missing payslips and skips the PDFs I already have.</noscript>
         </div>
         <div class="slip-reveal" inert>
@@ -61,7 +61,7 @@
               <div class="shell-line"><code><span aria-hidden="true">$ </span>salaryslips</code>
                 <button id="run-slips" type="button">Run ↵</button>
               </div>
-              <p id="shell-output">Download the rest with a script</p>
+              <p id="shell-output">Download and rename the rest with a script</p>
             </div>
           </div>
         </div>

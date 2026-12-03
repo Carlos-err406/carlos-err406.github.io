@@ -7,11 +7,15 @@
   const scriptPrompt = output.textContent;
   const reset = document.querySelector("#reset-slips");
   const folder = document.querySelector("#slip-folder");
-  const localFiles = folder.querySelector(".local-pdfs");
+  const computer = document.querySelector(".slip-computer");
+  const localFiles = computer.querySelector(".local-pdfs");
   const stage = document.querySelector(".slip-body");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const slips = Array.from({ length: 6 }, (_, index) => {
-    const filename = `slip-${String(index + 1).padStart(2, "0")}.pdf`;
+    const period = `2025-${String(index + 1).padStart(2, "0")}`;
+    const serial = String(index + 1).padStart(5, "0");
+    const filename = `Salary Slip - Demo Employee - ${period} - ${serial}.pdf`;
+    const localName = `${period} (${serial}).pdf`;
     const row = document.createElement("li");
     row.className = "slip-row";
     const action = document.createElement("button");
@@ -19,29 +23,39 @@
     action.textContent = filename;
     row.append(action);
     list.append(row);
-    const copy = document.createElement("span");
-    copy.textContent = filename;
+    const copy = document.createElement("li");
+    const name = document.createElement("span");
+    const rename = document.createElement("button");
+    rename.type = "button";
+    rename.textContent = "Rename";
+    rename.setAttribute("aria-label", "Rename " + filename);
+    copy.append(name, rename);
     localFiles.append(copy);
-    return { filename, action, copy };
+    return { filename, localName, action, copy, name, rename };
   });
   const saved = new Set();
+  const renamed = new Set();
   let selected = null;
   let dragged = null;
   let running = false;
-  let copying = false;
+  let copying = null;
 
   function render() {
     for (const slip of slips) {
       const isSaved = saved.has(slip);
-      slip.copy.classList.toggle("downloaded", isSaved);
+      slip.copy.hidden = !isSaved && copying !== slip;
+      slip.copy.classList.toggle("incoming", copying === slip);
+      slip.name.textContent = renamed.has(slip) ? slip.localName : slip.filename;
+      slip.rename.hidden = renamed.has(slip) || !isSaved;
+      slip.rename.disabled = running || Boolean(copying);
       slip.action.setAttribute("aria-label", slip.filename + (isSaved ? ", downloaded" : ""));
       slip.action.setAttribute("aria-pressed", String(slip === selected));
       slip.action.disabled = running || copying || isSaved;
       slip.action.draggable = !slip.action.disabled;
     }
     folder.disabled = !selected || running || copying;
-    folder.querySelector(".empty-folder").hidden = saved.size > 0 || copying;
-    const done = saved.size === slips.length;
+    computer.querySelector(".empty-folder").hidden = saved.size > 0 || Boolean(copying);
+    const done = renamed.size === slips.length;
     count.textContent = `${saved.size} of ${slips.length} PDFs saved`;
     shell.inert = saved.size < 2;
     run.disabled = running || copying;
@@ -50,7 +64,7 @@
   }
 
   async function downloadCopy(slip) {
-    copying = true;
+    copying = slip;
     render();
     if (!reducedMotion.matches) {
       const from = slip.action.getBoundingClientRect();
@@ -60,6 +74,7 @@
       flyer.className = "slip-flight";
       flyer.textContent = slip.filename;
       flyer.setAttribute("aria-hidden", "true");
+      flyer.style.width = from.width + "px";
       flyer.style.left = from.left + from.width / 2 - origin.left + "px";
       flyer.style.top = from.top + from.height / 2 - origin.top + "px";
       stage.append(flyer);
@@ -73,7 +88,7 @@
       flyer.remove();
     }
     saved.add(slip);
-    copying = false;
+    copying = null;
     render();
   }
 
@@ -83,11 +98,16 @@
     selected = null;
     dragged = null;
     await downloadCopy(slip);
-    const next = saved.size >= 2 ? run : slips.find(slip => !saved.has(slip)).action;
-    next.focus({ preventScroll: true });
+    slip.rename.focus({ preventScroll: true });
   }
 
   for (const slip of slips) {
+    slip.rename.addEventListener("click", () => {
+      renamed.add(slip);
+      render();
+      const next = saved.size >= 2 ? run : slips.find(item => !saved.has(item)).action;
+      next.focus({ preventScroll: true });
+    });
     slip.action.addEventListener("click", () => {
       selected = slip;
       render();
@@ -107,13 +127,13 @@
   }
 
   folder.addEventListener("click", fileSelected);
-  folder.addEventListener("dragover", event => {
+  computer.addEventListener("dragover", event => {
     if (dragged) {
       event.preventDefault();
       event.dataTransfer.dropEffect = "copy";
     }
   });
-  folder.addEventListener("drop", event => {
+  computer.addEventListener("drop", event => {
     event.preventDefault();
     if (dragged) fileSelected();
   });
@@ -122,21 +142,29 @@
     if (running) return;
     running = true;
     selected = null;
-    const skipped = saved.size;
+    const downloadedBefore = saved.size;
+    const renamedBefore = renamed.size;
     render();
     for (const slip of slips) {
-      const exists = saved.has(slip);
-      output.textContent = (exists ? "Already saved · " : "Downloading · ") + slip.filename;
-      if (exists) await new Promise(resolve => setTimeout(resolve, 160));
-      else await downloadCopy(slip);
+      if (renamed.has(slip)) continue;
+      if (!saved.has(slip)) {
+        output.textContent = "Downloading · " + slip.filename;
+        await downloadCopy(slip);
+      }
+      output.textContent = "Renaming to " + slip.localName;
+      await new Promise(resolve => setTimeout(resolve, 220));
+      renamed.add(slip);
+      render();
     }
     running = false;
-    output.textContent = `${slips.length - skipped} downloaded · ${skipped} already saved`;
+    output.textContent = renamedBefore === slips.length ? "All six local copies are up to date." :
+      `${saved.size - downloadedBefore} downloaded · ${renamed.size - renamedBefore} renamed`;
     render();
   });
 
   reset.addEventListener("click", () => {
     saved.clear();
+    renamed.clear();
     output.textContent = scriptPrompt;
     render();
     slips[0].action.focus({ preventScroll: true });
