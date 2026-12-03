@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
-  <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore professional experience, client projects, and open-source work.">
+  <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore professional projects, open-source apps, and interactive demos.">
   <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
   <link rel="stylesheet" href="./portfolio.css">
   <script src="./knight.js" defer></script>
@@ -14,7 +14,7 @@
   <header class="masthead wrap">
     <a class="signature" href="#main" aria-label="Carlos Vilaseca, introduction"><span class="mark" aria-hidden="true">cv.</span> Carlos Vilaseca</a>
     <nav aria-label="Main navigation">
-      <a href="#experience">Experience</a><a href="#work">Open source</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#experience">Projects</a><a href="#work">Open source</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
   <main id="main">
@@ -47,14 +47,10 @@
     </section>
 
     <section class="experience wrap" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Professional experience</h2>
-      <article class="job employer">
-        <header>
-          <p class="label">March 2022 – Present</p>
-          <h3>Avangenio</h3>
-          <p>Full-stack software engineer<br>Havana, Cuba</p>
-        </header>
-        <div class="job-work professional-projects">
+      <h2 id="experience-title">Professional projects</h2>
+      <article class="project-group">
+        <h3 class="label">Built at Avangenio</h3>
+        <div class="professional-projects">
           <div id="razia">
             <h4><a href="https://www.razia.ai/">Razia by HireRoad</a></h4>
             <p>Razia helps teams see what they spend on AI tools and how their work changes as they adopt them. It’s my current project at Avangenio, where I work on the infrastructure, backend services, and frontend.</p>
@@ -62,7 +58,7 @@
           </div>
           <div>
             <h4><a href="https://hireroad.com/recruit">Recruit by HireRoad</a></h4>
-            <p>Since February 2026, I’ve worked across a TypeScript monorepo on interview scorecards, employee referrals, offer templates, audit logs, and candidate records. I also helped migrate recruiting data from legacy systems.</p>
+            <p>I build tools for hiring teams, including interview scorecards, employee referrals, and offer templates, in a shared TypeScript codebase. I also helped migrate recruiting data from legacy systems.</p>
             <a class="job-shot" href="./assets/recruit.webp" aria-label="View the full-size Recruit screenshot"><img src="./assets/recruit.webp" width="1280" height="800" alt="HireRoad’s Recruit overview illustrates how a vacancy moves through a hiring workflow" loading="lazy"></a>
           </div>
           <div>
@@ -72,7 +68,7 @@
           </div>
           <div>
             <h4><a href="https://dappas.com/">Dappas</a></h4>
-            <p>From 2025 to January 2026, I led AI integrations for a custom packaging store and built the steps that turn customer artwork into print-ready PDFs, including mask handling and image resolution checks.</p>
+            <p>I led AI integrations for a custom packaging store and built the steps that turn customer artwork into print-ready PDFs, including mask handling and image resolution checks.</p>
             <a class="job-shot" href="./assets/dappas.webp" aria-label="View the full-size Dappas screenshot"><img src="./assets/dappas.webp" width="1280" height="800" alt="Dappas starts a custom packaging design with a guided questionnaire and printed box examples" loading="lazy"></a>
           </div>
           <div>
@@ -107,24 +103,18 @@
           </details>
         </div>
       </article>
-      <article class="job">
-        <header>
-          <p class="label">March 2021 – March 2022</p>
-          <h3>Pedro Kourí Institute of Tropical Medicine</h3>
-          <p>Laboratory technician<br>Havana, Cuba</p>
-        </header>
-        <div class="job-work">
-          <h4>COVID-19 diagnostic data</h4>
-          <p>I managed testing data in the institute’s sampling and diagnostic labs. Automating data entry and validation reduced manual errors by about 50%. I also trained new staff to check records for consistency and trace each result back to its source.</p>
-        </div>
+      <article class="lab-project">
+        <p class="label">Pedro Kourí Institute of Tropical Medicine</p>
+        <h3>Diagnostic lab data automation</h3>
+        <p>I automated data entry and validation in the institute’s COVID-19 labs, reducing manual errors by about 50% and helping staff trace results back to their source.</p>
       </article>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-head"><h2 id="work-title">Open-source work</h2><a class="link" href="https://github.com/Carlos-err406?tab=repositories">More on GitHub <span aria-hidden="true">↗</span></a></header>
-        <div class="project-pair">
-          <article id="player">
+        <article class="feature" id="player">
+          <div class="feature-copy">
             <p class="label">macOS / SwiftUI / mpv</p>
             <h3 class="project-title">Player <a href="https://github.com/406labs/player" aria-label="Explore Player on GitHub"><img src="./assets/player.webp" width="48" height="48" alt="" loading="lazy"></a></h3>
             <p>A native Mac video player for watching a series from a folder of local files.</p>
@@ -135,20 +125,13 @@
               <li><strong>Intro and outro detection</strong> recognizes recurring openings and endings locally and offers to skip them.</li>
             </ul>
             <div class="actions"><a class="link" href="https://github.com/406labs/player#run">Build for macOS ↗</a><a class="link" href="https://github.com/406labs/player" aria-label="Player source">Source ↗</a></div>
-            <div class="player-shots">
-              <a href="./assets/subtitle-sync.webp" aria-label="View full-size subtitle sync screenshot"><img class="project-preview" src="./assets/subtitle-sync.webp" width="1600" height="1005" loading="lazy" alt="Player’s subtitle timing sidebar and waveform drawer open together">Subtitle sync</a>
-              <a href="./assets/skip-intro.webp" aria-label="View full-size intro detection screenshot"><img class="project-preview" src="./assets/skip-intro.webp" width="1600" height="1005" loading="lazy" alt="Player’s Skip Intro button and timeline preview during an opening sequence">Intro detection</a>
-            </div>
-          </article>
-          <article id="switchboard">
-            <p class="label">TypeScript / React / Convex</p>
-            <h3 class="project-title">Switchboard <a href="https://github.com/Carlos-err406/switchboard" aria-label="Explore Switchboard on GitHub"><img src="./assets/switchboard-icon.svg" width="48" height="48" alt="" loading="lazy"></a></h3>
-            <p>A self-hosted feature flag service. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
-            <div class="actions"><a class="link" href="https://switchboard-landing-ten.vercel.app/">Try the flag demo ↗</a><a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a></div>
-            <a class="screen" href="https://switchboard-landing-ten.vercel.app/" aria-label="Try the Switchboard demo"><img class="project-preview" src="./assets/switchboard.webp" width="1002" height="856" alt="Switchboard’s demo shows three production flags and a live log of flag changes" loading="lazy"></a>
-          </article>
-        </div>
-        <article class="feature" id="croc">
+          </div>
+          <div class="player-shots">
+            <a href="./assets/subtitle-sync.webp" aria-label="View full-size subtitle sync screenshot"><img class="project-preview" src="./assets/subtitle-sync.webp" width="1600" height="1005" loading="lazy" alt="Player’s subtitle timing sidebar and waveform drawer open together">Subtitle sync</a>
+            <a href="./assets/skip-intro.webp" aria-label="View full-size intro detection screenshot"><img class="project-preview" src="./assets/skip-intro.webp" width="1600" height="1005" loading="lazy" alt="Player’s Skip Intro button and timeline preview during an opening sequence">Intro detection</a>
+          </div>
+        </article>
+        <article class="feature media-left" id="croc">
           <div class="feature-copy">
             <p class="label">macOS / Windows / Linux / Android</p>
             <h3>Croc Desktop &amp; <span class="project-title">Croc Mobile <a href="https://github.com/Carlos-err406/croc-gui" aria-label="Explore Croc Desktop and Croc Mobile on GitHub"><img src="./assets/croc-icon.png" width="48" height="48" alt="" loading="lazy"></a></span></h3>
@@ -157,7 +140,16 @@
           </div>
           <a class="screen" href="https://github.com/Carlos-err406/croc-gui" aria-label="Explore Croc Desktop and Croc Mobile on GitHub"><img class="project-preview" src="./assets/croc.webp" width="1080" height="695" alt="Croc Desktop’s Send screen shows a one-time code and a QR code for the receiving device" loading="lazy"></a>
         </article>
-        <article class="feature" id="chess-lib">
+        <article class="feature" id="switchboard">
+          <div class="feature-copy">
+            <p class="label">TypeScript / React / Convex</p>
+            <h3 class="project-title">Switchboard <a href="https://github.com/Carlos-err406/switchboard" aria-label="Explore Switchboard on GitHub"><img src="./assets/switchboard-icon.svg" width="48" height="48" alt="" loading="lazy"></a></h3>
+            <p>A self-hosted feature flag service. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
+            <div class="actions"><a class="link" href="https://switchboard-landing-ten.vercel.app/">Try the flag demo ↗</a><a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a></div>
+          </div>
+          <a class="screen" href="https://switchboard-landing-ten.vercel.app/" aria-label="Try the Switchboard demo"><img class="project-preview" src="./assets/switchboard.webp" width="1002" height="856" alt="Switchboard’s demo shows three production flags and a live log of flag changes" loading="lazy"></a>
+        </article>
+        <article class="feature media-left" id="chess-lib">
           <div class="feature-copy">
             <p class="label">TypeScript / React / Canvas</p>
             <h3 class="project-title">chess-lib <a href="https://github.com/Carlos-err406/chess-lib" aria-label="Explore chess-lib on GitHub"><img src="./assets/chess-knight.svg" width="48" height="48" alt="" loading="lazy"></a></h3>
@@ -175,8 +167,8 @@
           </div>
           <a class="screen" href="https://carlos-err406.github.io/audio-freq-visualizer/" aria-label="Open the Audio Frequency Visualizer demo">
             <picture>
-              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/audio-freq-animated.webp">
-              <img class="project-preview" src="./assets/audio-freq.webp" width="800" height="405" loading="lazy" alt="Cyan, pink, and violet frequency waves overlap on a black canvas">
+              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/audio-freq.gif">
+              <img class="project-preview" src="./assets/audio-freq.webp" width="800" height="500" loading="lazy" alt="Cyan, pink, and violet frequency waves overlap on a black canvas">
             </picture>
           </a>
         </article>
