@@ -9,6 +9,7 @@
   const folder = document.querySelector("#slip-folder");
   const computer = document.querySelector(".slip-computer");
   const localFiles = computer.querySelector(".local-pdfs");
+  const removeTemplate = document.querySelector("#remove-local-pdf");
   const stage = document.querySelector(".slip-body");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const slips = Array.from({ length: 6 }, (_, index) => {
@@ -34,12 +35,14 @@
     rename.type = "button";
     rename.textContent = "Rename";
     rename.setAttribute("aria-label", "Rename " + filename);
-    copy.append(name, rename);
+    const remove = removeTemplate.content.firstElementChild.cloneNode(true);
+    copy.append(name, rename, remove);
     localFiles.append(copy);
-    return { filename, localName, action, copy, name, rename };
+    return { filename, localName, action, copy, name, rename, remove };
   });
   const saved = new Set();
   const renamed = new Set();
+  let manualDownloads = 0;
   let selected = null;
   let dragged = null;
   let running = false;
@@ -54,6 +57,9 @@
       slip.name.title = slip.name.textContent;
       slip.rename.hidden = renamed.has(slip) || !isSaved;
       slip.rename.disabled = running || Boolean(copying);
+      slip.remove.title = "Remove local copy of " + slip.name.textContent;
+      slip.remove.setAttribute("aria-label", slip.remove.title);
+      slip.remove.disabled = !isSaved || running || Boolean(copying);
       slip.action.setAttribute("aria-label", slip.filename + (isSaved ? ", downloaded" : ""));
       slip.action.setAttribute("aria-pressed", String(slip === selected));
       slip.action.disabled = running || copying || isSaved;
@@ -63,7 +69,7 @@
     computer.querySelector(".empty-folder").hidden = saved.size > 0 || Boolean(copying);
     const done = renamed.size === slips.length;
     count.textContent = `${saved.size} of ${slips.length} PDFs saved`;
-    shell.inert = saved.size < 2;
+    shell.inert = manualDownloads < 2;
     run.disabled = running || copying;
     run.textContent = running ? "Running…" : done ? "Run again ↵" : "Run ↵";
     reset.hidden = !done || running;
@@ -101,6 +107,7 @@
       flyer.remove();
     }
     saved.add(slip);
+    if (!running) manualDownloads++;
     copying = null;
     render();
   }
@@ -115,10 +122,18 @@
   }
 
   for (const slip of slips) {
+    slip.remove.addEventListener("click", () => {
+      saved.delete(slip);
+      renamed.delete(slip);
+      output.textContent = scriptPrompt;
+      render();
+      const next = shell.inert ? slip.action : run;
+      next.focus({ preventScroll: true });
+    });
     slip.rename.addEventListener("click", () => {
       renamed.add(slip);
       render();
-      const next = saved.size >= 2 ? run : slips.find(item => !saved.has(item)).action;
+      const next = shell.inert ? slips.find(item => !saved.has(item)).action : run;
       next.focus({ preventScroll: true });
     });
     slip.action.addEventListener("click", () => {
@@ -176,6 +191,7 @@
   });
 
   reset.addEventListener("click", () => {
+    manualDownloads = 0;
     saved.clear();
     renamed.clear();
     output.textContent = scriptPrompt;
