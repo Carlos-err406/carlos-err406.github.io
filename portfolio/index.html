@@ -35,11 +35,24 @@
           </div>
         </div>
       </div>
-      <figure class="bedside" hidden>
-        <canvas width="440" height="290" aria-hidden="true"></canvas>
-        <button class="lamp-switch" type="button" role="switch" aria-checked="false" aria-label="Bedside lamp" aria-describedby="lamp-hint"></button>
-        <figcaption id="lamp-hint" aria-live="polite">Pull the chain</figcaption>
-      </figure>
+      <div class="switch-box" hidden>
+        <div class="switch-approach">
+          <button class="mode-switch" type="button" role="switch" aria-checked="true">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-label">Dark mode</span>
+          </button>
+        </div>
+        <div class="claw-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="paw-slot" aria-hidden="true">
+          <div class="cat-paw">
+            <div class="paw-fur">
+              <img class="paw-relaxed" src="./assets/white-paw.webp" width="780" height="260" alt="" draggable="false">
+              <img class="paw-extended" src="./assets/white-paw-claws-out.webp" width="780" height="260" alt="" draggable="false">
+            </div>
+          </div>
+        </div>
+        <div class="switch-hatch" aria-hidden="true"></div>
+      </div>
     </section>
 
     <section class="experience wrap" id="experience" aria-labelledby="experience-title">

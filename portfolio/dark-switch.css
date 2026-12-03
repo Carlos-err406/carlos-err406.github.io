@@ -16,13 +16,146 @@
 [data-theme="dark"] #chess-lib .project-title img,
 [data-theme="dark"] #audio-freq-visualizer .project-title img { filter: invert(1); }
 
-.hero:has(.bedside:not([hidden])) { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; }
-.bedside { position: relative; width: min(100%, 480px); justify-self: center; }
-.bedside canvas { display: block; width: 100%; height: auto; }
-.lamp-switch { position: absolute; background: transparent; border: 0; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); cursor: pointer; border-radius: 40%; }
-.bedside figcaption { text-align: center; color: var(--muted); font: .75rem/1.4 var(--mono); }
-@media (max-width: 760px) {
-  .hero:has(.bedside:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
-  .bedside { width: min(100%, 365px); }
+.hero:has(.switch-box:not([hidden])) { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 24px; }
+.switch-box {
+  position: relative;
+  justify-self: center;
+  width: 244px;
+  height: 116px;
+  border: 1px solid transparent;
+  background: url("./assets/switch-case.webp") center / 100% 100% border-box no-repeat;
+  filter: drop-shadow(0 2px 1px #29251c70) drop-shadow(1px 7px 6px #1c19152e);
 }
-.lamp-switch { width: 17%; height: 28%; }
+.switch-approach { position: absolute; inset: 0 auto 0 0; width: 140px; }
+.mode-switch {
+  position: absolute; left: 25px; top: 24px;
+  display: grid; justify-items: center; gap: 17px; padding: 0;
+  border: none; background: transparent; color: #293439;
+  font: 600 13px/1.4 var(--mono); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mode-switch:focus-visible { outline: 2px solid #344e80; outline-offset: 5px; }
+.switch-box::before {
+  content: ""; position: absolute; top: 10px; left: 161px; width: 58px; height: 74px;
+  border-radius: 5px;
+  background: linear-gradient(150deg, #12110f 12%, #29251f 56%, #423d32);
+  box-shadow: inset 2px 4px 6px #0e0d0bd9, inset 0 -1px 1px #a8a08a, 0 1px 1px #fff1d6;
+}
+.switch-track {
+  display: block; width: 76px; height: 36px; padding: 3px;
+  border-radius: 25px; background: linear-gradient(#6f7169, #98998c);
+  box-shadow: inset 0 2px 4px #0008, 0 -1px 1px #665f50, 0 1px 1px #fff4d7;
+}
+.switch-track::after {
+  content: ""; display: block; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(ellipse at 33% 20%, #fff9e8, #e7dfcc 70%, #b9af97);
+  box-shadow: inset 0 1px 1px #fffae9, inset 0 -2px 2px #a0957e, 0 2px 3px #0007;
+  transition: transform .16s ease;
+}
+.mode-switch[aria-checked="true"] .switch-track { background: linear-gradient(165deg, #223958, #405576 74%, #304967); }
+.mode-switch[aria-checked="true"] .switch-track::after { transform: translateX(40px); }
+.switch-hatch {
+  position: absolute; top: 10px; left: 161px; width: 58px; height: 74px; pointer-events: none;
+  background: url("./assets/switch-hatch.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(-1px 1px 1px #211d1690); transform-origin: 98% center;
+  transition: transform .2s ease;
+}
+.paw-slot { position: absolute; top: 10px; left: 8px; width: 210px; height: 76px; overflow: hidden; pointer-events: none; }
+.cat-paw {
+  position: absolute; top: 12px; left: calc(100% + 12px);
+  width: 218px; height: 40px;
+  filter: drop-shadow(0 3px 2px #38221355);
+  transition: transform var(--reach-time, 340ms) cubic-bezier(.45,0,.3,1);
+}
+.paw-fur {
+  position: absolute; left: 0; top: -12px; width: 216px; height: 72px;
+  transform-origin: 6px center; transition: transform .09s ease-out;
+}
+.paw-fur img { display: block; width: 100%; height: 100%; }
+.paw-fur .paw-extended, .claws-out .paw-relaxed { display: none; }
+.claws-out .paw-extended { display: block; }
+.switch-box.is-alert .switch-hatch { transform: perspective(200px) rotateY(24deg); }
+.is-creeping .switch-hatch { transform: perspective(200px) rotateY(calc(18deg + var(--proximity) * 30deg)); }
+.is-creeping .cat-paw { transform: translateX(calc(-65px - var(--proximity) * 37px)); transition-duration: .26s; }
+.switch-box.is-open .switch-hatch { transform: perspective(200px) rotateY(78deg); }
+.is-reaching .cat-paw { transform: translateX(-196px); }
+.has-contact .paw-fur { transform: scale(.94, 1.08); }
+.has-contact .switch-track::after { transform: translateY(2px) scale(.96); box-shadow: 0 1px 1px #0005; }
+.is-pushing .cat-paw { transform: translateX(-156px); transition: transform .16s ease; }
+.switch-box.is-pushing .switch-track::after { transform: translate(40px, 2px) scale(.96); }
+
+/* A single distance keeps the four cut edges attached to the moving claw tips. */
+@property --rake-travel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --wrist-flex {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.is-extended .cat-paw { transform: translate(-211px, -5px); transition-duration: .48s; }
+.is-planted .cat-paw { transform: translate(calc(-211px + var(--rake-travel)), 3px); transition-duration: .1s; }
+.is-raking .cat-paw { transition: none; }
+.is-planted .paw-fur { transform: scale(.97, 1.04); }
+.is-raking .paw-fur { transform: skewY(var(--wrist-flex)) scale(.97, 1.04); transition: none; }
+.is-raking { animation: rake-panel 2.25s linear both; }
+@keyframes rake-panel {
+  0% { --rake-travel: 0px; }
+  16% { --rake-travel: 15px; --wrist-flex: 0deg; }
+  21% { --rake-travel: 16px; --wrist-flex: -2.4deg; }
+  26% { --rake-travel: 29px; --wrist-flex: .7deg; }
+  53% { --rake-travel: 87px; --wrist-flex: 0deg; }
+  60% { --rake-travel: 88px; --wrist-flex: -3deg; }
+  65% { --rake-travel: 104px; --wrist-flex: .7deg; }
+  87% { --rake-travel: 158px; }
+  100% { --rake-travel: 211px; }
+}
+.claw-marks {
+  position: absolute; inset: 0; pointer-events: none; visibility: hidden;
+  filter: drop-shadow(0 1px 0 #f8f3e2b3);
+}
+:is(.is-planted, .is-broken) .claw-marks { visibility: visible; }
+.claw-marks i {
+  position: absolute; left: 23px; top: 44px; width: 178px; height: 6px;
+  transform-origin: left center;
+  background: linear-gradient(#7b786a, #2b2d2c 47%, #514e46);
+  clip-path: polygon(0 62%, 9% 39%, 19% 43%, 27% 21%, 31% 35%, 49% 12%, 53% 25%, 72% 13%, 100% 42%, 76% 61%, 72% 76%, 57% 67%, 46% 95%, 34% 70%, 29% 82%, 17% 61%);
+  mask-image: linear-gradient(90deg, black calc(var(--rake-travel) + 1px), transparent calc(var(--rake-travel) + 2px));
+}
+.claw-marks i:nth-child(1) { left: 28px; top: 31px; width: 164px; height: 5px; transform: rotate(.5deg); }
+.claw-marks i:nth-child(3) { left: 23px; top: 60px; width: 181px; transform: rotate(-.4deg); }
+.claw-marks i:nth-child(4) { left: 32px; top: 72px; width: 158px; height: 4px; transform: rotate(-.6deg); }
+.is-broken .claw-marks i { mask-image: none; }
+.is-broken .mode-switch { cursor: not-allowed; }
+.is-broken .switch-track { box-shadow: inset 2px 3px 5px #101721a8; }
+.is-raking .mode-switch .switch-track::after, .is-broken .mode-switch .switch-track::after {
+  transform: translate(calc(40px + var(--cap-slip)), var(--cap-slip));
+  box-shadow: 0 3px 2px #0005; transition: none;
+}
+.is-raking { --cap-slip: clamp(0px, calc(var(--rake-travel) - 61px), 5px); }
+.is-broken { --cap-slip: 5px; }
+.is-raking .claw-marks::after {
+  content: ""; position: absolute; left: 9px; top: 54px; width: 4px; height: 2px;
+  background: #958d7c; border-radius: 70% 0;
+  box-shadow: 8px -13px #b3ac97;
+  animation: catch-flakes 2.25s linear both;
+}
+@keyframes catch-flakes {
+  0%, 21% { opacity: 0; transform: translate(16px, 0); }
+  22% { opacity: 1; }
+  29% { opacity: 1; transform: translate(7px, -5px) rotate(-18deg); }
+  37% { opacity: 0; transform: translate(3px, 7px) rotate(-42deg); }
+  60% { opacity: 0; transform: translate(88px, 0); }
+  61% { opacity: 1; }
+  68% { opacity: 1; transform: translate(76px, -6px) rotate(-25deg); }
+  77%, 100% { opacity: 0; transform: translate(72px, 8px) rotate(-54deg); }
+}
+@media (max-width: 760px) {
+  .hero:has(.switch-box:not([hidden])) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .switch-box { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-raking, .is-raking .claw-marks::after { animation: none; }
+  .switch-box .cat-paw, .switch-hatch, .switch-track::after, .paw-fur { transition: none; }
+}
