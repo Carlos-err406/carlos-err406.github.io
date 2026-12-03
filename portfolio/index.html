@@ -147,7 +147,12 @@
             <p>A self-hosted feature flag service. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
             <div class="actions"><a class="link" href="https://switchboard-landing-ten.vercel.app/">Try the flag demo ↗</a><a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a></div>
           </div>
-          <a class="screen" href="https://switchboard-landing-ten.vercel.app/" aria-label="Try the Switchboard demo"><img class="project-preview" src="./assets/switchboard.webp" width="1002" height="856" alt="Switchboard’s demo shows three production flags and a live log of flag changes" loading="lazy"></a>
+          <a class="screen" href="https://switchboard-landing-ten.vercel.app/" aria-label="Try the Switchboard demo">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/switchboard.gif">
+              <img class="project-preview" src="./assets/switchboard.webp" width="800" height="710" alt="Switchboard’s three production flags and the flag changes received by connected clients" loading="lazy">
+            </picture>
+          </a>
         </article>
         <article class="feature media-left" id="chess-lib">
           <div class="feature-copy">
