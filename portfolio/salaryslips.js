@@ -20,7 +20,12 @@
     row.className = "slip-row";
     const action = document.createElement("button");
     action.type = "button";
-    action.textContent = filename;
+    action.title = filename;
+    const stem = document.createElement("span");
+    const suffix = document.createElement("span");
+    suffix.textContent = serial + ".pdf";
+    stem.textContent = filename.slice(0, -suffix.textContent.length);
+    action.append(stem, suffix);
     row.append(action);
     list.append(row);
     const copy = document.createElement("li");
@@ -46,6 +51,7 @@
       slip.copy.hidden = !isSaved && copying !== slip;
       slip.copy.classList.toggle("incoming", copying === slip);
       slip.name.textContent = renamed.has(slip) ? slip.localName : slip.filename;
+      slip.name.title = slip.name.textContent;
       slip.rename.hidden = renamed.has(slip) || !isSaved;
       slip.rename.disabled = running || Boolean(copying);
       slip.action.setAttribute("aria-label", slip.filename + (isSaved ? ", downloaded" : ""));
@@ -66,6 +72,13 @@
   async function downloadCopy(slip) {
     copying = slip;
     render();
+    // Reveal each endpoint inside its own list without scrolling the page.
+    for (const el of [slip.action.parentElement, slip.copy]) {
+      const pane = el.parentElement;
+      if (pane.scrollHeight <= pane.clientHeight) continue;
+      const top = el.offsetTop;
+      pane.scrollTop = Math.min(top, Math.max(pane.scrollTop, top + el.offsetHeight - pane.clientHeight));
+    }
     if (!reducedMotion.matches) {
       const from = slip.action.getBoundingClientRect();
       const to = slip.copy.getBoundingClientRect();
