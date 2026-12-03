@@ -5,6 +5,7 @@
   const shell = document.querySelector(".slip-shell");
   const run = document.querySelector("#run-slips");
   const output = document.querySelector("#shell-output");
+  const scriptPrompt = output.textContent;
   const reset = document.querySelector("#reset-slips");
   const months = ["January", "February", "March", "April", "May", "June"];
   const slips = months.map((month, index) => {
@@ -41,7 +42,7 @@
     const done = saved.size === slips.length;
     count.textContent = `${saved.size} of ${slips.length} PDFs saved`;
     hint.textContent = done ? "Saved to ~/Documents/Salary Slips" : "Open a sample slip, then save its PDF.";
-    shell.hidden = saved.size < 2;
+    shell.inert = saved.size < 2;
     run.disabled = running;
     run.textContent = running ? "Running…" : done ? "Run again ↵" : "Run ↵";
     reset.hidden = !done || running;
@@ -83,7 +84,7 @@
   reset.addEventListener("click", () => {
     saved.clear();
     opened = null;
-    output.textContent = "Download the rest with my zsh shortcut.";
+    output.textContent = scriptPrompt;
     render();
     slips[0].action.focus({ preventScroll: true });
   });

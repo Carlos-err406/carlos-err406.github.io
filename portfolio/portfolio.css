@@ -67,6 +67,7 @@ h1 em { font-weight: 370; color: var(--blue); }
 .slip-demo button { min-height: 36px; cursor: pointer; border: none; background: transparent; color: var(--blue); font: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; }
 .slip-row.is-open button { background: var(--blue); color: white; padding-inline: 10px; }
 .slip-shell { margin: 6px 18px 13px; padding: 10px 12px; background: #192a25; color: #f3f6eb; }
+.slip-shell[inert] { visibility: hidden; }
 .shell-line code { font: .92rem var(--mono); }
 .shell-line code span { color: #acd5a3; }
 .slip-shell button { background: #d9edcb; color: #15281e; padding-inline: 12px; }
