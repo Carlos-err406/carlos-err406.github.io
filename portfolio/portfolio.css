@@ -112,10 +112,7 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
   .media-left > .screen { grid-area: 1 / 1; }
 }
 .screen { display: block; width: fit-content; }
-.visualizer-stage { width: min(100%, var(--preview-width)); aspect-ratio: 8 / 5; container-type: inline-size; }
-.visualizer-stage:has(iframe) { padding: 5px; background: #d9e1da; overflow: hidden; }
-.visualizer-preview { position: relative; }
-.visualizer-preview span { position: absolute; bottom: 14px; left: 14px; padding: 4px 10px; background: var(--paper); color: var(--ink); font-weight: 600; }
+.visualizer-stage { width: min(100%, var(--preview-width)); aspect-ratio: 8 / 5; container-type: inline-size; padding: 5px; background: #d9e1da; overflow: hidden; }
 .visualizer-frame { display: block; border: 0; width: 100%; height: 100%; }
 /* The standalone app draws its instructions in a fixed-size canvas font. */
 @container (max-width: 440px) {
