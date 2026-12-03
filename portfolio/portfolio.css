@@ -102,13 +102,12 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
 .player-features { padding-inline-start: 1.2em; margin-block: 14px; color: var(--muted); }
 .player-features li + li { margin-top: 6px; }
 .player-features strong { color: var(--ink); }
-.player-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 12px; }
+.player-shots { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, var(--preview-width)); gap: 12px; }
 .player-shots img { width: 100%; }
 .player-shots a { color: var(--blue); font-size: .78rem; text-underline-offset: 3px; }
 .player-shots img, .captcha-demo img { margin-bottom: 4px; }
 .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(25px, 5.5vw, 80px); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
 @media (min-width: 761px) {
-  #player { grid-template-columns: minmax(285px, 2fr) minmax(0, 3fr); column-gap: clamp(24px, 3vw, 44px); }
   .media-left > .feature-copy { grid-area: 1 / 2; }
   .media-left > .screen { grid-area: 1 / 1; }
 }
