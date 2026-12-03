@@ -56,17 +56,28 @@ h1 em { font-weight: 370; color: var(--blue); }
 .slip-bar, .slip-footer, .shell-line, .slip-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .slip-bar, .slip-footer { padding: 10px 18px; font: .73rem/1.5 var(--mono); }
 .slip-bar { background: #e8ece3; border-bottom: 1px solid var(--rule); }
-.slip-body { padding: 16px 18px 5px; }
+.slip-body { position: relative; padding: 16px 18px 5px; }
 .slip-body h2 { font: 440 1.85rem/1.2 var(--serif); letter-spacing: -.055em; }
 #slip-hint { margin: 6px 0 10px; font-size: .84rem; color: var(--muted); }
 #slip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
 .slip-row { min-width: 0; }
 .slip-demo button { min-height: 36px; cursor: pointer; border: none; background: transparent; color: var(--blue); font: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; }
-.slip-row button { width: 100%; min-height: 44px; background: #f6f7ef; border: 1px solid var(--rule); cursor: grab; }
+.slip-cloud { padding: 10px; border: 1px solid #bdcbd4; background: #eef3f5; }
+.storage-heading { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font: 600 .76rem/1.4 var(--mono); color: #354943; }
+.storage-heading svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.storage-path { font-weight: 400; }
+.slip-row button, .slip-flight { font: .78rem var(--mono); background: #fffdf8; border: 1px solid #bccad1; }
+.slip-row button { width: 100%; min-height: 44px; cursor: grab; }
+.slip-row button::before, .slip-flight::before { content: ""; display: inline-block; width: 9px; height: 12px; margin-right: 5px; border: 1px solid currentColor; vertical-align: -2px; background: linear-gradient(45deg, transparent 45%, currentColor 48% 54%, transparent 56%) top right / 5px 5px no-repeat; }
 .slip-row button[aria-pressed="true"] { background: #e9eefb; border-color: var(--blue); }
 .slip-row button:disabled { color: var(--muted); cursor: default; }
-#slip-folder { width: 100%; margin-block: 12px 6px; min-height: 50px; border: 1px dashed var(--blue); background: #edf1fb; }
-#slip-folder:disabled { border-color: var(--rule); color: var(--muted); background: transparent; cursor: default; }
+#slip-folder { position: relative; width: 100%; padding: 10px; margin-block: 10px 6px; border: 1px dashed var(--blue); background: #edf1fb; }
+#slip-folder:disabled { border-color: #b8c3ae; background: #f2f4eb; cursor: default; }
+.local-pdfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.local-pdfs span { visibility: hidden; padding-block: 3px; border: 1px solid #bed0b7; color: #385438; background: #fbfff7; font: .69rem/1.3 var(--mono); }
+.local-pdfs .downloaded { visibility: visible; }
+.empty-folder { position: absolute; inset: 39px 0 10px; display: grid; place-items: center; color: var(--muted); font-weight: 400; }
+.slip-flight { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; padding: 5px 8px; color: var(--blue); box-shadow: 0 3px 8px #233b4e29; }
 .slip-reveal { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .32s ease; }
 .slip-reveal[inert] { grid-template-rows: 0fr; }
 .reveal-clip { min-height: 0; overflow: hidden; }
