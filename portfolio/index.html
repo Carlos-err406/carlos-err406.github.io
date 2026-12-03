@@ -194,13 +194,15 @@
           <div class="captcha-demo">
             <img class="captcha-image" src="./assets/vanilla-captcha.webp" width="345" height="96" alt="Four-character CAPTCHA challenge">
             <form hidden aria-label="Try Vanilla Captcha">
-              <label for="captcha-answer">Enter the characters</label>
+              <div class="captcha-label-row">
+                <label for="captcha-answer">Enter the characters</label>
+                <span role="status"></span>
+              </div>
               <div class="captcha-controls">
                 <input id="captcha-answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
                 <button type="submit">Validate</button>
                 <button type="button" class="captcha-refresh">Refresh</button>
               </div>
-              <p role="status"></p>
             </form>
             <a class="link" href="https://vanilla-captcha-demo.vercel.app/">Full demo ↗</a>
           </div>

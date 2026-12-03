@@ -125,13 +125,16 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.05em; line-heigh
 .entry h3 { margin-top: 5px; }
 .captcha-demo { width: min(345px, 100%); }
 .captcha-image { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
-.captcha-demo form { margin-top: 8px; font-size: .88rem; }
+.captcha-demo form { margin-block: 8px; font-size: .88rem; }
+.captcha-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.captcha-demo [role="status"] { color: var(--blue); text-align: right; font-weight: 600; }
+.captcha-demo form:has(input[aria-invalid="false"]) [role="status"] { color: #24633b; }
+.captcha-demo form:has(input[aria-invalid="true"]) [role="status"] { color: #a12626; }
 .captcha-controls { display: flex; gap: 6px; margin-top: 4px; }
 .captcha-controls input, .captcha-controls button { padding: 7px 9px; font: inherit; border: 1px solid var(--muted); border-radius: 0; }
 .captcha-controls input { flex: 1; min-width: 0; }
 .captcha-controls button { background: var(--ink); color: white; cursor: pointer; }
 .captcha-controls .captcha-refresh { background: transparent; color: var(--ink); }
-.captcha-demo [role="status"] { min-height: 1.6em; }
 .closing { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10%; padding-block: 68px; }
 .closing h2 { font-size: 2rem; }
 .closing p { margin-block: 13px; }

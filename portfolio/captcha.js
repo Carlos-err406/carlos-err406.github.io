@@ -24,7 +24,7 @@ form.hidden = false;
 
 form.querySelector(".captcha-refresh").addEventListener("click", () => {
   newChallenge();
-  status.textContent = "New challenge ready.";
+  status.textContent = "Refreshed.";
   input.focus();
 });
 
@@ -37,6 +37,6 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const correct = validate(input.value.trim(), answer, { caseSensitive: false });
   input.setAttribute("aria-invalid", String(!correct));
-  status.textContent = correct ? "Correct!" : "That doesn’t match. Try again.";
+  status.textContent = correct ? "Correct!" : "Try again.";
   if (!correct) input.select();
 });
