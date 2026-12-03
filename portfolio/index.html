@@ -37,16 +37,9 @@
         <header class="slip-bar"><span>ERPNext / Payroll</span><span>Demo</span></header>
         <div class="slip-body">
           <h2 id="slips-title">Sample salary slips</h2>
-          <p id="slip-hint">Give each fictional slip a dated filename. Saves happen inside this demo.</p>
+          <p id="slip-hint">Drag a fictional slip into the folder, or select a slip and then the folder.</p>
           <ul id="slip-list" aria-label="Sample salary slips"></ul>
-          <form id="slip-rename" hidden>
-            <label for="slip-prefix">Pay month (YYYY-MM)</label>
-            <div class="slip-filename">
-              <input id="slip-prefix" type="text" placeholder="YYYY-MM" required autocomplete="off" spellcheck="false" aria-describedby="slip-suffix">
-              <code id="slip-suffix"></code>
-              <button type="submit">Save</button>
-            </div>
-          </form>
+          <button id="slip-folder" type="button" disabled><span aria-hidden="true">📁</span> Salary Slips</button>
           <noscript>My zsh command <code>salaryslips</code> downloads missing payslips and skips the PDFs I already have.</noscript>
         </div>
         <div class="slip-reveal" inert>

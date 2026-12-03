@@ -6,39 +6,34 @@
   const output = document.querySelector("#shell-output");
   const scriptPrompt = output.textContent;
   const reset = document.querySelector("#reset-slips");
-  const form = document.querySelector("#slip-rename");
-  const prefix = document.querySelector("#slip-prefix");
-  const suffix = document.querySelector("#slip-suffix");
+  const folder = document.querySelector("#slip-folder");
   const months = ["January", "February", "March", "April", "May", "June"];
   const slips = months.map((month, index) => {
     const number = index + 1;
     const filename = `2025-${String(number).padStart(2, "0")} (${String(number).padStart(5, "0")}).pdf`;
     const row = document.createElement("li");
     row.className = "slip-row";
-    const label = document.createElement("span");
     const action = document.createElement("button");
     action.type = "button";
-    action.textContent = "Name PDF";
-    action.setAttribute("aria-label", "Name PDF for " + month);
-    const status = document.createElement("small");
-    status.textContent = "✓ Saved";
-    row.append(label, action, status);
+    row.append(action);
     list.append(row);
-    return { month, filename, row, label, action, status };
+    return { month, filename, action };
   });
   const saved = new Set();
-  let editing = null;
+  let selected = null;
+  let dragged = null;
   let running = false;
 
   function render() {
     for (const slip of slips) {
       const isSaved = saved.has(slip);
-      slip.row.classList.toggle("is-saved", isSaved);
-      slip.label.textContent = isSaved ? slip.filename : slip.month + " 2025";
-      slip.action.hidden = isSaved || slip === editing;
-      slip.action.disabled = running;
-      slip.status.hidden = !isSaved;
+      slip.action.textContent = isSaved ? "✓ " + slip.month : slip.month;
+      slip.action.setAttribute("aria-label", slip.month + (isSaved ? " slip saved" : " sample slip"));
+      slip.action.setAttribute("aria-pressed", String(slip === selected));
+      slip.action.disabled = running || isSaved;
+      slip.action.draggable = !slip.action.disabled;
     }
+    folder.disabled = !selected || running;
     const done = saved.size === slips.length;
     count.textContent = `${saved.size} of ${slips.length} PDFs saved`;
     shell.inert = saved.size < 2;
@@ -47,52 +42,48 @@
     reset.hidden = !done || running;
   }
 
+  function fileSelected() {
+    if (!selected || running) return;
+    saved.add(selected);
+    selected = null;
+    dragged = null;
+    render();
+    const next = saved.size >= 2 ? run : slips.find(slip => !saved.has(slip)).action;
+    next.focus({ preventScroll: true });
+  }
+
   for (const slip of slips) {
     slip.action.addEventListener("click", () => {
-      editing = slip;
-      slip.row.append(form);
-      suffix.textContent = slip.filename.slice(7);
-      prefix.value = "";
-      prefix.setCustomValidity("");
-      form.hidden = false;
+      selected = slip;
       render();
-      prefix.focus();
+      folder.focus({ preventScroll: true });
+    });
+    slip.action.addEventListener("dragstart", event => {
+      dragged = selected = slip;
+      event.dataTransfer.setData("text/plain", slip.filename);
+      event.dataTransfer.effectAllowed = "move";
+      render();
+    });
+    slip.action.addEventListener("dragend", () => {
+      if (!dragged) return;
+      dragged = selected = null;
+      render();
     });
   }
 
-  function closeEditor() {
-    editing = null;
-    form.hidden = true;
-  }
-
-  prefix.addEventListener("input", () => prefix.setCustomValidity(""));
-  form.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !editing) return;
-    const trigger = editing.action;
-    closeEditor();
-    render();
-    trigger.focus();
+  folder.addEventListener("click", fileSelected);
+  folder.addEventListener("dragover", event => {
+    if (dragged) event.preventDefault();
   });
-  form.addEventListener("submit", event => {
+  folder.addEventListener("drop", event => {
     event.preventDefault();
-    if (!editing || running) return;
-    const date = editing.filename.slice(0, 7);
-    if (prefix.value.trim() !== date) {
-      prefix.setCustomValidity("Use " + date + " for " + editing.month + ".");
-      prefix.reportValidity();
-      return;
-    }
-    saved.add(editing);
-    closeEditor();
-    render();
-    const next = saved.size >= 2 ? run : slips.find(item => !saved.has(item)).action;
-    next.focus({ preventScroll: true });
+    if (dragged) fileSelected();
   });
 
   run.addEventListener("click", async () => {
     if (running) return;
     running = true;
-    closeEditor();
+    selected = null;
     const skipped = saved.size;
     render();
     for (const slip of slips) {

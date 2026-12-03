@@ -59,19 +59,14 @@ h1 em { font-weight: 370; color: var(--blue); }
 .slip-body { padding: 16px 18px 5px; }
 .slip-body h2 { font: 440 1.85rem/1.2 var(--serif); letter-spacing: -.055em; }
 #slip-hint { margin: 6px 0 10px; font-size: .84rem; color: var(--muted); }
-#slip-list { list-style: none; margin: 0; padding: 0; }
-.slip-row { min-height: 41px; border-top: 1px solid #e2e5da; font-size: .86rem; }
-.slip-row span { min-width: 0; overflow-wrap: anywhere; }
-.slip-row.is-saved span { font: .77rem var(--mono); }
-.slip-row small { color: #38654b; font: .72rem var(--mono); }
-.slip-row:has(form:not([hidden])) { flex-wrap: wrap; gap: 3px; padding-block: 7px; }
-#slip-rename { flex-basis: 100%; padding-bottom: 3px; }
-#slip-rename label { color: var(--muted); font-size: .76rem; }
-.slip-filename { display: flex; gap: 4px; align-items: center; }
-.slip-filename input { width: 9ch; min-width: 0; padding: 5px; border: 1px solid var(--rule); font: .85rem var(--mono); }
-.slip-filename code { font: .78rem var(--mono); }
-.slip-filename button { margin-left: auto; }
+#slip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.slip-row { min-width: 0; }
 .slip-demo button { min-height: 36px; cursor: pointer; border: none; background: transparent; color: var(--blue); font: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.slip-row button { width: 100%; min-height: 44px; background: #f6f7ef; border: 1px solid var(--rule); cursor: grab; }
+.slip-row button[aria-pressed="true"] { background: #e9eefb; border-color: var(--blue); }
+.slip-row button:disabled { color: var(--muted); cursor: default; }
+#slip-folder { width: 100%; margin-block: 12px 6px; min-height: 50px; border: 1px dashed var(--blue); background: #edf1fb; }
+#slip-folder:disabled { border-color: var(--rule); color: var(--muted); background: transparent; cursor: default; }
 .slip-reveal { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .32s ease; }
 .slip-reveal[inert] { grid-template-rows: 0fr; }
 .reveal-clip { min-height: 0; overflow: hidden; }
