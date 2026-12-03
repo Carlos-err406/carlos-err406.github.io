@@ -105,13 +105,13 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
 .player-shots { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, var(--preview-width)); gap: 12px; }
 .player-shots img { width: 100%; }
 .player-shots a { color: var(--blue); font-size: .78rem; text-underline-offset: 3px; }
-.player-shots img, .captcha-demo img { margin-bottom: 4px; }
+.player-shots img { margin-bottom: 4px; }
 .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(25px, 5.5vw, 80px); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
 @media (min-width: 761px) {
   .media-left > .feature-copy { grid-area: 1 / 2; }
   .media-left > .screen { grid-area: 1 / 1; }
 }
-.screen, .captcha-demo { display: block; width: fit-content; }
+.screen { display: block; width: fit-content; }
 .feature .screen, .feature .player-shots { justify-self: start; }
 h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.05em; line-height: 1.25; }
 .feature h3 { margin: 9px 0 12px; }
@@ -123,6 +123,15 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.05em; line-heigh
 .entry:last-child { border-bottom: 1px solid var(--rule); }
 .entry .label, .feature .label { color: var(--muted); }
 .entry h3 { margin-top: 5px; }
+.captcha-demo { width: min(345px, 100%); }
+.captcha-image { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.captcha-demo form { margin-top: 8px; font-size: .88rem; }
+.captcha-controls { display: flex; gap: 6px; margin-top: 4px; }
+.captcha-controls input, .captcha-controls button { padding: 7px 9px; font: inherit; border: 1px solid var(--muted); border-radius: 0; }
+.captcha-controls input { flex: 1; min-width: 0; }
+.captcha-controls button { background: var(--ink); color: white; cursor: pointer; }
+.captcha-controls .captcha-refresh { background: transparent; color: var(--ink); }
+.captcha-demo [role="status"] { min-height: 1.6em; }
 .closing { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10%; padding-block: 68px; }
 .closing h2 { font-size: 2rem; }
 .closing p { margin-block: 13px; }
