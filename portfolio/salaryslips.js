@@ -22,11 +22,7 @@
     const action = document.createElement("button");
     action.type = "button";
     action.title = filename;
-    const stem = document.createElement("span");
-    const suffix = document.createElement("span");
-    suffix.textContent = serial + ".pdf";
-    stem.textContent = filename.slice(0, -suffix.textContent.length);
-    action.append(stem, suffix);
+    action.textContent = filename;
     row.append(action);
     list.append(row);
     const copy = document.createElement("li");
@@ -78,13 +74,6 @@
   async function downloadCopy(slip) {
     copying = slip;
     render();
-    // Reveal each endpoint inside its own list without scrolling the page.
-    for (const el of [slip.action.parentElement, slip.copy]) {
-      const pane = el.parentElement;
-      if (pane.scrollHeight <= pane.clientHeight) continue;
-      const top = el.offsetTop;
-      pane.scrollTop = Math.min(top, Math.max(pane.scrollTop, top + el.offsetHeight - pane.clientHeight));
-    }
     if (!reducedMotion.matches) {
       const from = slip.action.getBoundingClientRect();
       const to = slip.copy.getBoundingClientRect();
