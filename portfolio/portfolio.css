@@ -109,11 +109,20 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
 .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(25px, 5.5vw, 80px); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
 @media (min-width: 761px) {
   .media-left > .feature-copy { grid-area: 1 / 2; }
-  .media-left > .screen { grid-area: 1 / 1; }
+  .media-left > :is(.screen, .demo-stage) { grid-area: 1 / 1; }
 }
 .screen { display: block; width: fit-content; }
-.visualizer-stage { width: min(100%, var(--preview-width)); aspect-ratio: 8 / 5; container-type: inline-size; padding: 5px; background: #d9e1da; overflow: hidden; }
-.visualizer-frame { display: block; border: 0; width: 100%; height: 100%; }
+.demo-stage { width: min(100%, var(--preview-width)); aspect-ratio: 8 / 5; container-type: inline-size; padding: 5px; background: #d9e1da; overflow: hidden; }
+.demo-stage iframe { display: block; border: 0; }
+.visualizer-frame { width: 100%; height: 100%; }
+/* Fit the demo's side-by-side board and move history inside the showcase. */
+.chess-frame {
+  --board-scale: tan(atan2(100cqw, 1600px));
+  width: 1600px;
+  height: calc(100% / var(--board-scale));
+  transform: scale(var(--board-scale));
+  transform-origin: top left;
+}
 /* The standalone app draws its instructions in a fixed-size canvas font. */
 @container (max-width: 440px) {
   .visualizer-frame { width: 133.333%; height: 133.333%; transform: scale(.75); transform-origin: top left; }

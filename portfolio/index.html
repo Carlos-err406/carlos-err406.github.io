@@ -160,14 +160,11 @@
             <p class="label">TypeScript / React / Canvas</p>
             <h3 class="project-title">chess-lib <a href="https://github.com/Carlos-err406/chess-lib" aria-label="Explore chess-lib on GitHub"><img src="./assets/chess-knight.svg" width="48" height="48" alt="" loading="lazy"></a></h3>
             <p>I wanted the rules of chess to work with any board. The engine handles legal moves, castling, and reversible history. The playable demo pairs it with React hooks and a canvas renderer.</p>
-            <div class="actions"><a class="link" href="https://chess-lib-demo.vercel.app/">Play the demo ↗</a><a class="link" href="https://github.com/Carlos-err406/chess-lib">Source ↗</a></div>
+            <div class="actions"><a class="link" href="https://chess-lib-demo.vercel.app/">Full demo ↗</a><a class="link" href="https://github.com/Carlos-err406/chess-lib">Source ↗</a></div>
           </div>
-          <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo">
-            <picture>
-              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/chess-lib.gif">
-              <img class="project-preview" src="./assets/chess-lib.webp" width="960" height="600" alt="The chess-lib board highlights legal moves and lists each move beside the board" loading="lazy">
-            </picture>
-          </a>
+          <div class="demo-stage">
+            <iframe class="chess-frame" src="https://chess-lib-demo.vercel.app/" title="Play chess-lib" loading="lazy"></iframe>
+          </div>
         </article>
         <article class="feature" id="audio-freq-visualizer">
           <div class="feature-copy">
@@ -176,7 +173,7 @@
             <p>Drop an audio file or turn on your microphone to see five frequency bands drawn as colored waves. Each wave responds to a different part of the sound, from bass to treble.</p>
             <div class="actions"><a class="link" href="https://carlos-err406.github.io/audio-freq-visualizer/">Full demo ↗</a><a class="link" href="https://github.com/Carlos-err406/audio-freq-visualizer" aria-label="Audio Frequency Visualizer source">Source ↗</a></div>
           </div>
-          <div class="visualizer-stage">
+          <div class="demo-stage">
             <iframe class="visualizer-frame" src="https://carlos-err406.github.io/audio-freq-visualizer/" title="Interactive Audio Frequency Visualizer" allow="microphone 'src'" loading="lazy"></iframe>
           </div>
         </article>
