@@ -37,6 +37,6 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const correct = validate(input.value.trim(), answer, { caseSensitive: false });
   input.setAttribute("aria-invalid", String(!correct));
-  status.textContent = correct ? "Correct!" : "Try again.";
+  status.textContent = correct ? "Correct!" : "Incorrect";
   if (!correct) input.select();
 });

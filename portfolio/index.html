@@ -174,15 +174,32 @@
             <p class="label">JavaScript / Web Audio / Canvas</p>
             <h3>Audio Frequency <span class="project-title">Visualizer <a href="https://github.com/Carlos-err406/audio-freq-visualizer" aria-label="Explore Audio Frequency Visualizer on GitHub"><img src="./assets/audio-freq-icon.png" width="48" height="48" alt="" loading="lazy"></a></span></h3>
             <p>Drop an audio file or turn on your microphone to see five frequency bands drawn as colored waves. Each wave responds to a different part of the sound, from bass to treble.</p>
-            <div class="actions"><a class="link" href="https://carlos-err406.github.io/audio-freq-visualizer/">Try the visualizer ↗</a><a class="link" href="https://github.com/Carlos-err406/audio-freq-visualizer" aria-label="Audio Frequency Visualizer source">Source ↗</a></div>
+            <div class="actions"><a class="link" href="https://carlos-err406.github.io/audio-freq-visualizer/">Full demo ↗</a><a class="link" href="https://github.com/Carlos-err406/audio-freq-visualizer" aria-label="Audio Frequency Visualizer source">Source ↗</a></div>
           </div>
-          <a class="screen" href="https://carlos-err406.github.io/audio-freq-visualizer/" aria-label="Open the Audio Frequency Visualizer demo">
-            <picture>
-              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/audio-freq.gif?v=2">
-              <img class="project-preview" src="./assets/audio-freq.webp" width="800" height="500" loading="lazy" alt="Cyan, pink, and violet frequency waves overlap on a black canvas">
-            </picture>
-          </a>
+          <div class="visualizer-stage">
+            <a class="screen visualizer-preview" href="https://carlos-err406.github.io/audio-freq-visualizer/" aria-label="Launch the audio visualizer">
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/audio-freq.gif?v=2">
+                <img class="project-preview" src="./assets/audio-freq.webp" width="800" height="500" loading="lazy" alt="Cyan, pink, and violet frequency waves overlap on a black canvas">
+              </picture>
+              <span>Launch visualizer</span>
+            </a>
+          </div>
         </article>
+        <script type="module">
+          const preview = document.querySelector(".visualizer-preview");
+          preview.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const frame = document.createElement("iframe");
+            frame.className = "visualizer-frame";
+            frame.title = "Interactive Audio Frequency Visualizer";
+            frame.allow = "microphone 'src'";
+            frame.src = preview.href;
+            preview.replaceWith(frame);
+            frame.focus();
+          });
+        </script>
         <article class="entry">
           <div><p class="label">macOS / Shell</p><h3>adderall</h3></div>
           <p>A command-line utility I use to keep builds and downloads running with my MacBook closed. A timer restores normal sleep when the job is done.</p>
