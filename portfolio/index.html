@@ -156,7 +156,12 @@
             <p>I wanted the rules of chess to work with any board. The engine handles legal moves, castling, and reversible history. The playable demo pairs it with React hooks and a canvas renderer.</p>
             <div class="actions"><a class="link" href="https://chess-lib-demo.vercel.app/">Play the demo ↗</a><a class="link" href="https://github.com/Carlos-err406/chess-lib">Source ↗</a></div>
           </div>
-          <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo"><img class="project-preview" src="./assets/chess-lib.webp" width="1250" height="711" alt="A game in progress on the chess-lib board, with move history alongside it" loading="lazy"></a>
+          <a class="screen" href="https://chess-lib-demo.vercel.app/" aria-label="Play the chess-lib demo">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/chess-lib.gif">
+              <img class="project-preview" src="./assets/chess-lib.webp" width="960" height="600" alt="The chess-lib board highlights legal moves and lists each move beside the board" loading="lazy">
+            </picture>
+          </a>
         </article>
         <article class="feature" id="audio-freq-visualizer">
           <div class="feature-copy">
