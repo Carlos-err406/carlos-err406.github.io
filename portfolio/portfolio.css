@@ -76,6 +76,7 @@ h1 em { font-weight: 370; color: var(--blue); }
 .slip-row button::before { flex: none; }
 .slip-row button::before, .slip-flight::before { content: ""; display: inline-block; width: 9px; height: 12px; margin-right: 5px; border: 1px solid currentColor; vertical-align: -2px; background: linear-gradient(45deg, transparent 45%, currentColor 48% 54%, transparent 56%) top right / 5px 5px no-repeat; }
 .slip-row button[aria-pressed="true"] { background: #e9eefb; border-color: var(--blue); }
+.slip-row button.suggested { border-color: var(--blue); }
 .slip-row button:disabled { color: var(--muted); cursor: default; }
 .slip-computer { position: relative; min-width: 0; padding: 10px; border: 1px dashed #b8c3ae; background: #f2f4eb; }
 .slip-cloud { min-width: 0; }

@@ -1,6 +1,8 @@
 (() => {
   const list = document.querySelector("#slip-list");
   const count = document.querySelector("#slip-count");
+  const hint = document.querySelector("#slip-hint");
+  const openingHint = hint.textContent;
   const shell = document.querySelector(".slip-reveal");
   const run = document.querySelector("#run-slips");
   const output = document.querySelector("#shell-output");
@@ -45,6 +47,8 @@
   let copying = null;
 
   function render() {
+    const nextSlip = slips.find(slip => !saved.has(slip));
+    const guide = manualDownloads < 2 && !selected && !copying && saved.size === renamed.size;
     for (const slip of slips) {
       const isSaved = saved.has(slip);
       slip.copy.hidden = !isSaved && copying !== slip;
@@ -60,10 +64,20 @@
       slip.action.setAttribute("aria-pressed", String(slip === selected));
       slip.action.disabled = running || copying || isSaved;
       slip.action.draggable = !slip.action.disabled;
+      slip.action.classList.toggle("suggested", guide && slip === nextSlip);
     }
     folder.disabled = !selected || running || copying;
     computer.querySelector(".empty-folder").hidden = saved.size > 0 || Boolean(copying);
     const done = renamed.size === slips.length;
+    let prompt = openingHint;
+    if (running) prompt = "The script has it from here.";
+    else if (copying) prompt = "Copying to this computer…";
+    else if (selected) prompt = "Choose This computer to copy it.";
+    else if (done) prompt = "All filed away.";
+    else if (manualDownloads >= 2) prompt = "You could keep doing this by hand.";
+    else if (saved.size > renamed.size) prompt = "Give the local copy a shorter name.";
+    else if (saved.size) prompt = nextSlip === slips[0] ? "Now January." : "Now February.";
+    if (hint.textContent !== prompt) hint.textContent = prompt;
     count.textContent = `${saved.size} of ${slips.length} PDFs saved`;
     shell.inert = manualDownloads < 2;
     run.disabled = running || copying;
