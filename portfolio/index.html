@@ -36,16 +36,20 @@
       <section class="slip-demo" aria-labelledby="slips-title">
         <header class="slip-bar"><span>ERPNext / Payroll</span><span>Demo</span></header>
         <div class="slip-body">
-          <h2 id="slips-title">Salary slips</h2>
-          <p id="slip-hint">Open a sample slip, then save its PDF.</p>
+          <h2 id="slips-title">Sample salary slips</h2>
+          <p id="slip-hint">Try saving fictional slips one at a time. Each save is simulated.</p>
           <ul id="slip-list" aria-label="Sample salary slips"></ul>
           <noscript>My zsh command <code>salaryslips</code> downloads missing payslips and skips the PDFs I already have.</noscript>
         </div>
-        <div class="slip-shell" inert>
-          <div class="shell-line"><code><span aria-hidden="true">$ </span>salaryslips</code>
-            <button id="run-slips" type="button">Run ↵</button>
+        <div class="slip-reveal" inert>
+          <div class="reveal-clip">
+            <div class="slip-shell">
+              <div class="shell-line"><code><span aria-hidden="true">$ </span>salaryslips</code>
+                <button id="run-slips" type="button">Run ↵</button>
+              </div>
+              <p id="shell-output">Download the rest with a script</p>
+            </div>
           </div>
-          <p id="shell-output">Download the rest with a script</p>
         </div>
         <footer class="slip-footer"><span id="slip-count" role="status"></span>
           <button id="reset-slips" type="button" hidden>Start over ↺</button>
@@ -84,27 +88,29 @@
             <a class="job-shot" href="./assets/socia.webp" aria-label="View the full-size SocIA screenshot"><img src="./assets/socia.webp" width="1280" height="800" alt="SocIA’s public chat prompt invites visitors to ask a question in Spanish" loading="lazy"></a>
           </div>
           <details>
-            <summary>More Avangenio projects</summary>
-            <div class="professional-projects">
-              <div id="smart-support">
-                <h4>Smart Support</h4>
-                <p>I led development of a tax assistant for Cuba’s National Tax Administration Office (ONAT). I built the full-stack application with Supabase and used retrieval-augmented generation so citizens could ask questions about tax regulations in their own words.</p>
-              </div>
-              <div>
-                <h4>NeuroFiles</h4>
-                <p>Hospitals use NeuroFiles to request intraoperative neuroimaging and review results when planning brain tumor surgery. As technical lead, I directed development and was responsible for the frontend and REST API.</p>
-              </div>
-              <div>
-                <h4><a href="https://www.transfermovil.etecsa.cu/">ETECSA Contratación de Usuarios</a></h4>
-                <p>I helped build a service for Cuba’s telecommunications provider that lets customers request and receive their service contracts online.</p>
-              </div>
-              <div>
-                <h4>The Minute</h4>
-                <p>I prototyped a subscription service that turned YouTube transcripts into daily audio summaries on topics listeners chose.</p>
-              </div>
-              <div>
-                <h4>Active Directory Web Manager</h4>
-                <p>I designed and built three versions of a web interface for administering Samba4/LDAP. The SvelteKit version began as my thesis project and became the user management module for NosWork.</p>
+            <summary><span class="when-closed">Show more Avangenio projects</span><span class="when-open">Hide additional Avangenio projects</span></summary>
+            <div class="reveal-clip">
+              <div class="professional-projects">
+                <div id="smart-support">
+                  <h4>Smart Support</h4>
+                  <p>I led development of a tax assistant for Cuba’s National Tax Administration Office (ONAT). I built the full-stack application with Supabase and used retrieval-augmented generation so citizens could ask questions about tax regulations in their own words.</p>
+                </div>
+                <div>
+                  <h4>NeuroFiles</h4>
+                  <p>Hospitals use NeuroFiles to request intraoperative neuroimaging and review results when planning brain tumor surgery. As technical lead, I directed development and was responsible for the frontend and REST API.</p>
+                </div>
+                <div>
+                  <h4><a href="https://www.transfermovil.etecsa.cu/">ETECSA Contratación de Usuarios</a></h4>
+                  <p>I helped build a service for Cuba’s telecommunications provider that lets customers request and receive their service contracts online.</p>
+                </div>
+                <div>
+                  <h4>The Minute</h4>
+                  <p>I prototyped a subscription service that turned YouTube transcripts into daily audio summaries on topics listeners chose.</p>
+                </div>
+                <div>
+                  <h4>Active Directory Web Manager</h4>
+                  <p>I designed and built three versions of a web interface for administering Samba4/LDAP. The SvelteKit version began as my thesis project and became the user management module for NosWork.</p>
+                </div>
               </div>
             </div>
           </details>
@@ -210,6 +216,19 @@
             <div class="actions"><a class="link" href="https://github.com/Carlos-err406/adderall" aria-label="adderall source">Source ↗</a></div>
           </div>
           <a class="screen" href="./assets/adderall-timer.webp" aria-label="View the Raycast timer screenshot"><img class="project-preview" src="./assets/adderall-timer.webp" width="1000" height="625" loading="lazy" alt="adderall’s Raycast timer with keep-awake durations from 15 minutes to 8 hours"></a>
+        </article>
+        <article class="feature media-left" id="visuales-search">
+          <div class="feature-copy">
+            <p class="label">Node.js / React / Tauri</p>
+            <h3 class="project-title">Visuales <a href="https://github.com/Carlos-err406/visuales-search" aria-label="Explore Visuales on GitHub"><img src="./assets/visuales-icon.webp" width="48" height="48" loading="lazy" alt=""></a></h3>
+            <p>I built a CLI and a desktop app for searching the media archive at visuales.uclv.cu. The desktop app indexes files and folders as it runs. The CLI searches that same catalog, so I can find a season and resume its download from the terminal.</p>
+            <div class="actions visuales-links"><a class="link" href="https://github.com/Carlos-err406/visuales-search#installation">Install the CLI ↗</a><a class="link" href="https://github.com/Carlos-err406/visuales-search/releases/latest">Get the desktop app ↗</a><a class="link" href="https://github.com/Carlos-err406/visuales-search">Source ↗</a></div>
+          </div>
+          <figure class="screen visuales-example">
+            <figcaption>Visuales CLI</figcaption>
+            <code><span aria-hidden="true">$ </span>npm install -g visuales</code>
+            <code><span aria-hidden="true">$ </span>visuales search supernatural season 5</code>
+          </figure>
         </article>
       </div>
     </section>
