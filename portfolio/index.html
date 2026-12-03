@@ -7,7 +7,7 @@
   <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore professional projects, open-source apps, and interactive demos.">
   <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
   <link rel="stylesheet" href="./portfolio.css">
-  <script src="./knight.js" defer></script>
+  <script src="./stamp.js" defer></script>
   <script type="module" src="./captcha.js"></script>
 </head>
 <body>
@@ -23,7 +23,7 @@
       <div class="intro">
         <p class="label role">Full stack software engineer</p>
         <h1 id="name">Carlos Daniel<br><em>Vilaseca Illnait</em></h1>
-        <p class="lede">I build tools for developers. Some help teams ship software. Others keep a Mac awake or decide whether a chess move is legal.</p>
+        <p class="lede">If I have to do something twice, I start wondering how to automate it. Sometimes I build things just to see how they work.</p>
         <div class="actions intro-actions">
           <a class="button" href="#experience">Explore my work <span aria-hidden="true">↓</span></a>
           <div class="cv-downloads" role="group" aria-label="Download CV">
@@ -33,18 +33,26 @@
           </div>
         </div>
       </div>
-      <figure class="study">
-        <div class="plate">
-          <div class="plate-head"><span class="label">Knight’s tour</span><span id="count" class="label" hidden></span></div>
-          <div class="diagram">
-            <div class="ranks axis" aria-hidden="true"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
-            <div id="board" role="group" aria-label="Five by five knight’s tour board"><span class="fallback" aria-hidden="true">♞︎</span></div>
-            <div class="files axis" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span></div>
+      <section class="stamp-desk" aria-label="Interactive filing desk">
+        <header class="desk-header"><span>Filing desk</span><span id="file-count" role="status">0 / 8 filed</span></header>
+        <div class="stamp-scene">
+          <div class="file-stack" aria-hidden="true">
+            <div class="file-sheet">
+              <span class="file-number">File <b id="file-number">01</b></span>
+              <span class="file-lines"></span>
+              <span class="ink-mark" hidden>Filed</span>
+            </div>
           </div>
-          <div class="plate-foot"><span id="hint" role="status">Visit each square once.</span><button id="reset" type="button" hidden>Reset</button></div>
+          <button id="stamp" class="stamp-tool" type="button" aria-label="Stamp a file" disabled>
+            <span class="stamp-handle"></span><span class="stamp-base">Stamp</span>
+          </button>
         </div>
-        <figcaption>A pocket puzzle inspired by <a href="#chess-lib">chess-lib</a>.</figcaption>
-      </figure>
+        <div class="desk-controls">
+          <span id="desk-hint"></span>
+          <button id="automate" type="button" aria-pressed="false" hidden>Automate this</button>
+          <button id="new-stack" type="button" hidden>New stack ↻</button>
+        </div>
+      </section>
     </section>
 
     <section class="experience wrap" id="experience" aria-labelledby="experience-title">
@@ -145,7 +153,7 @@
           <div class="feature-copy">
             <p class="label">TypeScript / React / Convex</p>
             <h3 class="project-title">Switchboard <a href="https://github.com/Carlos-err406/switchboard" aria-label="Explore Switchboard on GitHub"><img src="./assets/switchboard-icon.svg" width="48" height="48" alt="" loading="lazy"></a></h3>
-            <p>A self-hosted feature flag service. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
+            <p>I wanted to try Convex, so I built a feature flag tool you can host yourself. Give staging and production their own settings, then flip a flag and watch connected apps update without a redeploy.</p>
             <div class="actions"><a class="link" href="https://switchboard-landing-ten.vercel.app/">Project site ↗</a><a class="link" href="https://github.com/Carlos-err406/switchboard" aria-label="Switchboard source">Source ↗</a></div>
           </div>
           <div class="demo-stage">
@@ -178,7 +186,7 @@
           <div class="feature-copy">
             <p class="label">Node.js / Browser</p>
             <h3 class="project-title">Vanilla Captcha <a href="https://github.com/Carlos-err406/vanilla-captcha" aria-label="Explore Vanilla Captcha on GitHub"><img src="./assets/vanilla-captcha-icon.webp" width="48" height="44" alt="" loading="lazy"></a></h3>
-            <p>A library for generating image challenges. The same package can produce a PNG on the server or draw the challenge in a browser.</p>
+            <p>I built Vanilla Captcha for a project I was working on in Cuba. We couldn’t use Google reCAPTCHA, so I wrote a library that lets an app generate and verify its own challenges.</p>
             <div class="actions"><a class="link" href="https://vanilla-captcha-demo.vercel.app/">Full demo ↗</a></div>
           </div>
           <div class="captcha-demo">
