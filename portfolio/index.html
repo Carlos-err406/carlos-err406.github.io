@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f6ef">
+  <meta name="theme-color" content="#171c22">
   <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore professional projects, open-source apps, and interactive demos.">
   <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
   <link rel="stylesheet" href="./portfolio.css">
+  <link rel="stylesheet" href="./dark-switch.css">
+  <script src="./dark-switch.js" defer></script>
   <script src="./project-gallery.js" defer></script>
   <script type="module" src="./captcha.js"></script>
 </head>
@@ -32,6 +34,14 @@
             <a class="link" href="./assets/Carlos-Daniel-Vilaseca-CV-ES.pdf" download hreflang="es" lang="es" type="application/pdf" aria-label="Descargar CV en español (PDF)">Español</a>
           </div>
         </div>
+      </div>
+      <div class="switch-box" hidden>
+        <button class="mode-switch" type="button" role="switch" aria-checked="true">
+          <span class="switch-track" aria-hidden="true"></span>
+          Dark mode
+        </button>
+        <div class="hand-slot" aria-hidden="true"><span class="switch-hand">👈🏻</span></div>
+        <div class="switch-hatch" aria-hidden="true"></div>
       </div>
     </section>
 
