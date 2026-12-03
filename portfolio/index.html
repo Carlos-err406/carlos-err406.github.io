@@ -8,7 +8,6 @@
   <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
   <link rel="stylesheet" href="./portfolio.css">
   <script src="./project-gallery.js" defer></script>
-  <script src="./salaryslips.js" defer></script>
   <script type="module" src="./captcha.js"></script>
 </head>
 <body>
@@ -34,51 +33,6 @@
           </div>
         </div>
       </div>
-      <section class="slip-demo" aria-labelledby="slips-title">
-        <header class="slip-bar"><span>ERPNext / Payroll</span><span>Demo</span></header>
-        <div class="slip-body">
-          <h2 id="slips-title">Sample salary slips</h2>
-          <p id="slip-hint" role="status">Grab the January slip.</p>
-          <div class="slip-storage">
-            <div class="slip-cloud">
-              <div class="storage-heading">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 18.6 8a5.5 5.5 0 0 1-.1 11z"/></svg>
-                Payroll cloud
-              </div>
-              <ul id="slip-list" aria-label="Sample PDFs in the payroll cloud"></ul>
-            </div>
-            <div class="slip-computer">
-              <button id="slip-folder" class="storage-heading" type="button" aria-label="Copy selected PDF to Salary Slips on this computer" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
-                This computer <span class="storage-path">/ Salary Slips</span>
-              </button>
-              <ul class="local-pdfs" aria-label="Local PDF copies"></ul>
-              <template id="remove-local-pdf">
-                <button type="button" class="remove-pdf">
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
-                  </svg>
-                </button>
-              </template>
-              <span class="empty-folder">Drop a copy here</span>
-            </div>
-          </div>
-          <noscript>My zsh command <code>salaryslips</code> downloads missing payslips and skips the PDFs I already have.</noscript>
-        </div>
-        <div class="slip-reveal" inert>
-          <div class="reveal-clip">
-            <div class="slip-shell">
-              <div class="shell-line"><code><span aria-hidden="true">$ </span>salaryslips</code>
-                <button id="run-slips" type="button">Run ↵</button>
-              </div>
-              <p id="shell-output">Download the rest with a script</p>
-            </div>
-          </div>
-        </div>
-        <footer class="slip-footer"><span id="slip-count" role="status"></span>
-          <button id="reset-slips" type="button" hidden>Start over ↺</button>
-        </footer>
-      </section>
     </section>
 
     <section class="experience wrap" id="experience" aria-labelledby="experience-title">
