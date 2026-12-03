@@ -7,7 +7,7 @@
   <meta name="description" content="Carlos Daniel Vilaseca Illnait, full stack software engineer. Explore professional projects, open-source apps, and interactive demos.">
   <title>Carlos Daniel Vilaseca Illnait · Software Engineer</title>
   <link rel="stylesheet" href="./portfolio.css">
-  <script src="./stamp.js" defer></script>
+  <script src="./salaryslips.js" defer></script>
   <script type="module" src="./captcha.js"></script>
 </head>
 <body>
@@ -33,25 +33,23 @@
           </div>
         </div>
       </div>
-      <section class="stamp-desk" aria-label="Interactive filing desk">
-        <header class="desk-header"><span>Filing desk</span><span id="file-count" role="status">0 / 8 filed</span></header>
-        <div class="stamp-scene">
-          <div class="file-stack" aria-hidden="true">
-            <div class="file-sheet">
-              <span class="file-number">File <b id="file-number">01</b></span>
-              <span class="file-lines"></span>
-              <span class="ink-mark" hidden>Filed</span>
-            </div>
+      <section class="slip-demo" aria-labelledby="slips-title">
+        <header class="slip-bar"><span>ERPNext / Payroll</span><span>Demo</span></header>
+        <div class="slip-body">
+          <h2 id="slips-title">Salary slips</h2>
+          <p id="slip-hint">Open a sample slip, then save its PDF.</p>
+          <ul id="slip-list" aria-label="Sample salary slips"></ul>
+          <noscript>My zsh command <code>salaryslips</code> downloads missing payslips and skips the PDFs I already have.</noscript>
+        </div>
+        <div class="slip-shell" hidden>
+          <div class="shell-line"><code><span aria-hidden="true">$ </span>salaryslips</code>
+            <button id="run-slips" type="button">Run ↵</button>
           </div>
-          <button id="stamp" class="stamp-tool" type="button" aria-label="Stamp a file" disabled>
-            <span class="stamp-handle"></span><span class="stamp-base">Stamp</span>
-          </button>
+          <p id="shell-output">Download the rest with my zsh shortcut.</p>
         </div>
-        <div class="desk-controls">
-          <span id="desk-hint"></span>
-          <button id="automate" type="button" aria-pressed="false" hidden>Automate this</button>
-          <button id="new-stack" type="button" hidden>New stack ↻</button>
-        </div>
+        <footer class="slip-footer"><span id="slip-count" role="status"></span>
+          <button id="reset-slips" type="button" hidden>Start over ↺</button>
+        </footer>
       </section>
     </section>
 
