@@ -12,7 +12,7 @@
 [data-theme="dark"] .gallery-controls button:hover, [data-theme="dark"] .skip { background: #29313b; }
 [data-theme="dark"] .captcha-demo form:has(input[aria-invalid="false"]) [role="status"] { color: #97d39e; }
 [data-theme="dark"] .captcha-demo form:has(input[aria-invalid="true"]) [role="status"] { color: #ffa297; }
-[data-theme="dark"] :is(.project-preview, .demo-stage) { background: #343e49; }
+[data-theme="dark"] :is(.project-preview, .demo-stage, .data-usage-shots) { background: #343e49; }
 [data-theme="dark"] #chess-lib .project-title img,
 [data-theme="dark"] #audio-freq-visualizer .project-title img { filter: invert(1); }
 

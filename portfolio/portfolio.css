@@ -135,7 +135,9 @@ span.project-title { display: inline-flex; vertical-align: baseline; }
 @container (max-width: 335px) {
   .visualizer-frame { width: 166.667%; height: 166.667%; transform: scale(.6); }
 }
-.feature .screen, .feature .player-shots { justify-self: start; }
+.data-usage-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: min(100%, var(--preview-width)); padding: 5px; background: #d9e1da; }
+.data-usage-shots img { display: block; width: 100%; height: auto; }
+.feature .screen, .feature .player-shots, .feature .data-usage-shots { justify-self: start; }
 h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.05em; line-height: 1.25; }
 .feature h3 { margin: 9px 0 12px; }
 .feature p:not(.label), .closing p { color: var(--muted); }
